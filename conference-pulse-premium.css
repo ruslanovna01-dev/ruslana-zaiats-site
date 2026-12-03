@@ -1,7 +1,7 @@
 
 /* Conference Pulse 2027 — dedicated premium visual layer. Other CMK questionnaires are unaffected. */
 :root{color-scheme:dark}
-body[data-quiz="live"]{--navy:#081426;--ink:#f3f9ff;--muted:#bed2e9;--aqua:#49e2df;--gold:#ffd27d;--line:rgba(152,201,245,.20);--glass:rgba(11,35,68,.79);background:#07152a;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:hidden;position:relative}
+body[data-quiz="live"]{--navy:#081426;--ink:#f3f9ff;--muted:#bed2e9;--aqua:#49e2df;--gold:#ffd27d;--line:rgba(152,201,245,.20);--glass:rgba(11,35,68,.79);background:#07152a;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden;position:relative}
 body[data-quiz="live"]:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 42% 32% at 5% 2%,#1677b34a,transparent),radial-gradient(ellipse 48% 42% at 93% 25%,#055fba42,transparent),radial-gradient(ellipse 48% 28% at 48% 100%,#195d6940,transparent),linear-gradient(145deg,#071428,#0b213d 58%,#071a31)}
 body[data-quiz="live"] .app{max-width:1220px;padding:27px clamp(15px,3vw,42px) 65px}
 body[data-quiz="live"] .top{border:1px solid var(--line);background:rgba(10,32,60,.6);backdrop-filter:blur(16px);border-radius:18px;padding:12px 18px;gap:18px}
@@ -12,7 +12,7 @@ body[data-quiz="live"] .hero{display:grid;grid-template-columns:minmax(0,1fr) mi
 body[data-quiz="live"] .hero:after{content:"";pointer-events:none;position:absolute;inset:0;border-radius:inherit;background:linear-gradient(130deg,#ffffff1a 0%,transparent 25% 75%,#23e0d319);z-index:-1}
 body[data-quiz="live"] .hero>div:first-child{position:relative;z-index:2}
 body[data-quiz="live"] .hero .eyebrow{display:inline-flex;align-items:center;max-width:100%;font-size:11px;font-weight:850;letter-spacing:.13em;color:#8cf3e8;background:#0a5d724f;border:1px solid #61dce34f;padding:9px 12px;border-radius:999px}
-body[data-quiz="live"] .hero h1{font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif;font-size:clamp(36px,5.3vw,67px);font-weight:900;letter-spacing:-.052em;line-height:1.07;margin:25px 0 15px;text-wrap:balance;max-width:650px;color:#fff;text-shadow:0 7px 24px #04172a}
+body[data-quiz="live"] .hero h1{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:clamp(36px,5.3vw,67px);font-weight:900;letter-spacing:-.052em;line-height:1.07;margin:25px 0 15px;text-wrap:balance;max-width:650px;color:#fff;text-shadow:0 7px 24px #04172a}
 body[data-quiz="live"] .hero p{color:#d1e6f9;font-size:clamp(15px,1.6vw,18px);line-height:1.75;max-width:540px;margin:0 0 9px}
 body[data-quiz="live"] .hero .cta{margin-top:28px}
 body[data-quiz="live"] button.cta,body[data-quiz="live"] .cta{background:linear-gradient(120deg,#ffe4a3,#ffc15c 56%,#ffa45b);color:#172743;border:1px solid #fff3bf8c;box-shadow:0 12px 32px #0007,0 0 25px #ffc56735;min-height:52px;padding:15px 28px;border-radius:15px;font-size:15px;font-weight:900;transition:transform .2s,filter .2s}
@@ -63,7 +63,7 @@ body[data-quiz="live"] .barline.leader .answer-arrow{color:#ffd07a}
 body[data-quiz="live"] #results{animation:routeFade .6s ease both;position:relative}
 body[data-quiz="live"] .results-hero{padding:30px 15px 32px;border-radius:23px;position:relative;overflow:hidden;background:linear-gradient(115deg,#0d3f6b,#15556b 75%,#1d596c);border:1px solid #68eddf65;box-shadow:inset 0 0 45px #43e8c91c}
 body[data-quiz="live"] .results-hero:after{content:"";position:absolute;right:-35px;top:-65px;width:230px;height:230px;background:radial-gradient(circle,#ffe39a3a,transparent 67%);pointer-events:none}
-body[data-quiz="live"] .results-hero h2{font-family:Inter,system-ui,sans-serif;font-size:clamp(29px,4vw,45px);font-weight:900;line-height:1.12;letter-spacing:-.03em;margin:12px 0 14px;color:#fff}
+body[data-quiz="live"] .results-hero h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:clamp(29px,4vw,45px);font-weight:900;line-height:1.12;letter-spacing:-.03em;margin:12px 0 14px;color:#fff}
 body[data-quiz="live"] .results-hero .celebration{font-size:55px;filter:drop-shadow(0 4px 15px #ffe08555)}
 body[data-quiz="live"] #own{max-width:740px;margin:0 auto 22px;color:#d8efff;font-size:16px;line-height:1.75}
 body[data-quiz="live"] .result-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:17px}
