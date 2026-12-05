@@ -38,6 +38,9 @@ body{background:radial-gradient(circle at 4% 6%,#b7e8d433,transparent 24%),radia
 @media(max-width:720px){.hero{grid-template-columns:1fr}.hero-art{min-height:120px}.hero-art svg{width:min(220px,75%)}.intro-media{grid-template-columns:1fr}.public-board-row{grid-template-columns:26px 36px minmax(0,1fr) auto}.identity{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.avatar-option,.opt,.seq,.hot{transition:none}}
 
+
+/* Per-question feedback for the interactive mission */
+.check-row{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:14px}.check-answer{border:1px solid #b8d8ca;border-radius:12px;background:#f1f8f3;color:#185847;padding:10px 15px;font-weight:850}.check-answer:disabled:not([hidden]){opacity:.62}.answer-feedback{margin:0;padding:12px 14px;border:1px solid #d4e7dc;border-left:4px solid #17725c;border-radius:12px;background:#f3faf5;color:#203d37;line-height:1.5}.answer-feedback.bad{border-color:#f0c8c3;border-left-color:#b44036;background:#fff5f3;color:#66332f}
 </style>
 </head>
 <body>
@@ -104,6 +107,8 @@ function render(){
   }else if(q.type==="hotspot"){
     body+='<div class="hotspots">'+q.hotspots.map(h=>'<button type="button" class="hot" data-value="'+safe(h.value)+'">'+h.label+'</button>').join("")+'</div>';
   }
+  const needsManualCheck=q.type==="multi"||q.type==="sequence";
+  body+='<div class="check-row"><button type="button" class="check-answer"'+(needsManualCheck?' disabled':' hidden')+'>Перевірити відповідь</button><p class="answer-feedback" role="status" aria-live="polite" hidden></p></div>';
   el.innerHTML=body; root.appendChild(el);
  });
  bind();
@@ -111,20 +116,38 @@ function render(){
 function bind(){
  document.querySelectorAll(".qcard").forEach(card=>{
   const q=QUESTIONS.find(x=>x.id===card.dataset.q);
+  const check=card.querySelector(".check-answer"),note=card.querySelector(".answer-feedback");
+  const syncCheck=()=>{if(check&&!check.hidden)check.disabled=!isAnswered(q)||card.dataset.checked==="true"};
+  const checkNow=()=>{
+    if(card.dataset.checked==="true"||!isAnswered(q))return;
+    card.dataset.checked="true";
+    const ok=equal(answers[q.id],q.correct);
+    const source=q.type==="sequence"?q.items:q.type==="hotspot"?q.hotspots.map(x=>x.label):q.options;
+    const correctValues=Array.isArray(q.correct)?q.correct:[q.correct];
+    const labels=q.type==="hotspot"?[q.hotspots.find(x=>x.value===q.correct)?.label||String(q.correct)]:correctValues.map(i=>source[i]);
+    const correctText=labels.join(q.type==="sequence"?" → ":"; ");
+    note.className="answer-feedback "+(ok?"good":"bad");
+    note.textContent=(ok?"Правильно! ":"Не зовсім. Правильна відповідь: "+correctText+". ")+(q.feedback||"");
+    note.hidden=false;
+    card.querySelectorAll(".opt,.seq,.hot,.resetseq").forEach(b=>b.disabled=true);
+    if(check){check.disabled=true;check.textContent="Перевірено ✓"}
+  };
+  if(check)check.onclick=checkNow;
   if(q.type==="single"){
-    card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{card.querySelectorAll(".opt").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");answers[q.id]=Number(b.dataset.value); updateProgress();});
+    card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(card.dataset.checked==="true")return;card.querySelectorAll(".opt").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");answers[q.id]=Number(b.dataset.value);updateProgress();checkNow();});
   }else if(q.type==="multi"){
-    card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{b.classList.toggle("selected");answers[q.id]=[...card.querySelectorAll(".opt.selected")].map(x=>Number(x.dataset.value)).sort((a,b)=>a-b);updateProgress();});
+    card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(card.dataset.checked==="true")return;b.classList.toggle("selected");answers[q.id]=[...card.querySelectorAll(".opt.selected")].map(x=>Number(x.dataset.value)).sort((a,b)=>a-b);updateProgress();syncCheck();});
   }else if(q.type==="sequence"){
     answers[q.id]=[];
-    card.querySelectorAll(".seq").forEach(b=>b.onclick=()=>{if(b.classList.contains("chosen"))return;b.classList.add("chosen");answers[q.id].push(Number(b.dataset.value));b.querySelector(".seqno").textContent=answers[q.id].length;updateProgress();});
-    card.querySelector(".resetseq").onclick=()=>{answers[q.id]=[];card.querySelectorAll(".seq").forEach(b=>{b.classList.remove("chosen");b.querySelector(".seqno").textContent="•"});updateProgress();};
+    card.querySelectorAll(".seq").forEach(b=>b.onclick=()=>{if(card.dataset.checked==="true"||b.classList.contains("chosen"))return;b.classList.add("chosen");answers[q.id].push(Number(b.dataset.value));b.querySelector(".seqno").textContent=answers[q.id].length;updateProgress();syncCheck();});
+    card.querySelector(".resetseq").onclick=()=>{if(card.dataset.checked==="true")return;answers[q.id]=[];card.querySelectorAll(".seq").forEach(b=>{b.classList.remove("chosen");b.querySelector(".seqno").textContent="•"});updateProgress();syncCheck();};
   }else if(q.type==="hotspot"){
-    card.querySelectorAll(".hot").forEach(b=>b.onclick=()=>{card.querySelectorAll(".hot").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");answers[q.id]=b.dataset.value;updateProgress();});
+    card.querySelectorAll(".hot").forEach(b=>b.onclick=()=>{if(card.dataset.checked==="true")return;card.querySelectorAll(".hot").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");answers[q.id]=b.dataset.value;updateProgress();checkNow();});
   }
+  syncCheck();
  });
 }
-function isAnswered(q){const a=answers[q.id]; if(q.type==="multi"||q.type==="sequence")return Array.isArray(a)&&a.length>0; return a!==undefined&&a!==null&&a!==""}
+function isAnswered(q){const a=answers[q.id]; if(q.type==="multi")return Array.isArray(a)&&a.length>0; if(q.type==="sequence")return Array.isArray(a)&&a.length===q.items.length; return a!==undefined&&a!==null&&a!==""}
 function updateProgress(){const n=QUESTIONS.filter(isAnswered).length;$("#bar").style.width=(n/QUESTIONS.length*100)+"%";$("#counter").textContent=n+" / "+QUESTIONS.length;}
 function equal(a,b){if(Array.isArray(b)){return Array.isArray(a)&&a.length===b.length&&a.every((v,i)=>v===b[i])}return a===b}
 function ects(p){if(p>=90)return"A";if(p>=82)return"B";if(p>=75)return"C";if(p>=69)return"D";if(p>=60)return"E";if(p>=35)return"FX";return"F"}
