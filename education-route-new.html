@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Інтерактивний профорієнтаційний квест для майбутніх вступників на G13 «Харчові технології».">
+<meta name="theme-color" content="#eaf4fb">
+<title>Корабель мого майбутнього — ЦМК ФПО</title>
+<link rel="stylesheet" href="education-ship-quiz.css?v=20261205-1">
+</head>
+<body>
+<main class="page">
+<header class="topbar">
+<a class="back" href="https://sites.google.com/vpu26.net/cmk-fpo/">← На сайт ЦМК ФПО</a>
+<div class="brand">ЦМК ФПО · G13 «Харчові технології»</div>
+</header>
+
+<section class="hero" id="welcome">
+<div>
+<span class="eyebrow">Профорієнтаційний квест · твій вибір компетентностей</span>
+<h1>Корабель мого майбутнього</h1>
+<p class="lead" id="lead"></p>
+<p id="fullProgram"></p>
+<div class="welcome-tools">
+<label class="name-wrap" for="participant">Як до тебе звертатися?
+<input id="participant" type="text" maxlength="60" autocomplete="name" placeholder="Впиши ім’я">
+</label>
+<button class="primary" id="start" type="button">Почати подорож</button>
+</div>
+<p class="error" id="nameError" role="alert"></p>
+<p class="small-note">Ім’я та відповіді потрібні, щоб показати твій результат на екрані. Вони не передаються на сервер і не зберігаються після завершення.</p>
+</div>
+<div class="hero-art">
+<img src="assets/question-art/route-01.webp" alt="Навчальна кухня та професійна команда">
+<div class="boat-art" aria-hidden="true">
+<svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
+<path d="M63 189h394l-42 45H111z" fill="#164b67"/>
+<path d="M72 188q194 38 379 0" fill="none" stroke="#f1bd62" stroke-width="8" stroke-linecap="round"/>
+<path d="M264 40v145" stroke="#855d36" stroke-width="9" stroke-linecap="round"/>
+<path d="M250 57q-112 19-135 115h135z" fill="#fff8e9" stroke="#7cb9bb" stroke-width="5"/>
+<path d="M278 73q102 8 147 99H278z" fill="#d3f1ed" stroke="#4da2a4" stroke-width="5"/>
+<path d="M135 169h116M290 169h118" stroke="#d9a757" stroke-width="5" stroke-linecap="round"/>
+<path d="M178 101l34 22-34 22-34-22z" fill="#e49a37"/>
+<path d="M340 108l30 20-30 20-30-20z" fill="#3687a3"/>
+<path d="M44 215q34-12 68 0t68 0 68 0 68 0 68 0 68 0" fill="none" stroke="#58a8b8" stroke-width="8" stroke-linecap="round"/>
+<path d="M77 236q29-10 58 0t58 0 58 0 58 0 58 0 58 0" fill="none" stroke="#a5d5d9" stroke-width="5" stroke-linecap="round"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section id="quiz" class="panel" hidden aria-live="polite">
+<div class="game-head">
+<span class="step" id="step"></span>
+<button class="sound" id="sound" type="button" aria-pressed="true">🔊 Звуки увімкнено</button>
+</div>
+<div class="progress" aria-label="Прогрес проходження"><span id="progress"></span></div>
+<div class="quiz-layout">
+<div>
+<h2 id="question"></h2>
+<div class="options" id="options"></div>
+<div class="quiz-actions"><button class="primary" id="next" type="button" disabled>Наступний етап</button></div>
+</div>
+<aside class="ship-panel">
+<h3>Вітрила твого майбутнього</h3>
+<p>Кожна обрана компетентність піднімає на кораблі свій прапорець.</p>
+<div class="timer-row"><div class="timer" id="timer"><span id="timerValue">25</span></div><span class="timer-label">секунд на вибір відповіді</span></div>
+<div class="boat-line"></div>
+<div class="flags" id="flags" aria-live="polite"></div>
+<div class="status" style="margin-top:13px">Обирай те, що тобі цікаво: правильного чи неправильного професійного вибору тут немає.</div>
+</aside>
+</div>
+</section>
+
+<section id="result" class="panel" hidden>
+<div class="result-top">
+<div class="medal" aria-hidden="true">⛵</div>
+<h2 id="resultStatus"></h2>
+<div class="name" id="resultName"></div>
+</div>
+<div class="score-card">
+<div class="score-number"><span id="score">0</span></div>
+<div class="score-copy"><strong>балів зі 100</strong><br>відповіді: <span id="answersCount"></span></div>
+</div>
+<ul class="result-flags" id="resultFlags"></ul>
+<p class="result-text" id="resultText"></p>
+<p class="result-text">Цей профорієнтаційний квест допомагає поміркувати про власні інтереси й не є вступним випробуванням або оцінюванням знань.</p>
+<p class="small-note" style="text-align:center">ОПП G13 на Google Диску відкривається лише з корпоративного акаунта училища.</p>
+<div class="result-actions">
+<a class="primary" href="https://drive.google.com/file/d/1vRk87gld-YaVmh8qF9offGZ-giI0b0rA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Переглянути ОПП G13</a>
+<button class="secondary" id="print" type="button">Зберегти результат / друк</button>
+<button class="secondary" id="again" type="button">Пройти ще раз</button>
+</div>
+</section>
+<footer>Освітній простір професійного зростання фахової передвищої освіти: від ідеї до практики · ЦМК ФПО</footer>
+</main>
+<script src="education-ship-quiz.js?v=20261205-1"></script>
+</body>
+</html>
