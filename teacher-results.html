@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Результати квестів — вхід викладача</title>
+<link rel="stylesheet" href="teacher-results-panel.css?v=20261206-2">
+<style>
+:root{font-family:Arial,sans-serif;color:#16384a;background:#f3f7f8}
+*{box-sizing:border-box}
+body{margin:0;padding:24px}
+main{max-width:1180px;margin:0 auto}
+header,.info,.journal{border:1px solid #d5e1e5;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(26,61,77,.07)}
+header{padding:22px 24px;margin-bottom:14px}
+h1{margin:0 0 8px;color:#133f58;font-size:clamp(1.4rem,3vw,2rem)}
+header p,.info p{margin:0;color:#5d6d75;line-height:1.55}
+.info{padding:16px 20px;margin-bottom:14px;background:#f9fbfc}
+.journal{padding:10px;overflow:hidden}
+iframe{display:block;width:100%;height:min(78vh,900px);min-height:620px;border:0;border-radius:12px;background:#fff}
+@media(max-width:640px){body{padding:12px}.info,header{padding:16px}.journal{padding:5px}iframe{height:78vh;min-height:540px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Результати проходження квестів</h1>
+<p>Спільний викладацький журнал для всіх інтерактивів. Увійдіть до робочого Google-акаунта викладача, щоб переглянути повні імена та результати.</p>
+</header>
+<section class="info" aria-label="Інформація про доступ">
+<p>Ця сторінка розміщена на тому самому сайті, що й квести. Прізвища та повні результати не відображаються у відкритому студентському рейтингу.</p>
+</section>
+<section class="journal" aria-label="Приватний журнал результатів">
+<iframe src="https://script.google.com/macros/s/AKfycbwP9qbkJ-gSADZdpqIpyBrRhOamU9Y7mgKmQmp3Oxw4NEi7X4c6n1dsgHDpCr6sEqV9/exec?view=teacher" title="Приватні результати квестів для викладача" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</section>
+</main>
+</body>
+</html>
