@@ -4,6 +4,7 @@ const Q=CONFIG.questions,state={step:0,answers:[],submitted:false,summary:null,s
 const $=id=>document.getElementById(id),answersEl=$('answers');
 const ROUTE_SKILLS={technology:'Технології харчових продуктів',quality:'Якість і харчова безпечність',production:'Організація виробництва',digital:'Цифрові технології та облік',innovation:'Розроблення рецептур і дослідження',teamwork:'Комунікація та командна робота'};
 const ROUTE_AVATARS=[['strawberry','🍓'],['lemon','🍋'],['cupcake','🧁'],['pretzel','🥨'],['anchor','⚓'],['wave','🌊'],['star','⭐'],['dolphin','🐬']];
+const EXPECTED_ROUTE_PARTICIPANTS=13;let routeLeaderboardPoll=null;
 let audioContext=null;
 function tone(freq=620,duration=.11,type='sine',gain=.035){if(MODE!=='route'||!state.sound)return;try{audioContext=audioContext||(window.AudioContext?new AudioContext():null);if(!audioContext)return;if(audioContext.state==='suspended')audioContext.resume();const oscillator=audioContext.createOscillator(),volume=audioContext.createGain();oscillator.type=type;oscillator.frequency.value=freq;volume.gain.setValueAtTime(gain,audioContext.currentTime);volume.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);oscillator.connect(volume);volume.connect(audioContext.destination);oscillator.start();oscillator.stop(audioContext.currentTime+duration)}catch{}}
 function fanfare(){[523,659,784,1047].forEach((frequency,index)=>setTimeout(()=>tone(frequency,.2,'triangle',.06),index*115))}
@@ -135,7 +136,7 @@ function renderQuestionResults(){
  }
  questionResults.appendChild(card);
 }
-function renderLeaderboard(rows){const list=$('leaderboardList'),note=$('leaderboardNote');if(!list||!note)return;list.replaceChildren();if(!Array.isArray(rows)||!rows.length){note.textContent='Ще немає завершених маршрутів. Твій результат стане першим у списку.';return}note.textContent='Завершені маршрути · '+rows.length+' учасник'+(rows.length===1?'':'ів');rows.forEach((row,index)=>{const item=document.createElement('li');item.className='leaderboard-row';const rank=document.createElement('span');rank.className='leaderboard-rank';rank.textContent=String(index+1);const avatar=document.createElement('span');avatar.className='leaderboard-avatar';avatar.textContent=ROUTE_AVATARS.find(entry=>entry[0]===row.avatarId)?.[1]||'⭐';const name=document.createElement('b');name.textContent=row.name||'Учасник';const score=document.createElement('strong');score.textContent=(Number(row.score)||0)+' балів';item.append(rank,avatar,name,score);list.appendChild(item)})}
+function renderLeaderboard(rows,completedCount,expectedCount=EXPECTED_ROUTE_PARTICIPANTS){const list=$('leaderboardList'),note=$('leaderboardNote');if(!list||!note)return;list.replaceChildren();const target=Number(expectedCount)||EXPECTED_ROUTE_PARTICIPANTS,count=Number(completedCount)||0;if(count<target){list.hidden=true;note.textContent='Завершили '+count+' із '+target+' учасників. Спільний рейтинг відкриється після завершення всіма.';return}list.hidden=false;note.textContent='Завершили всі '+target+' учасників. Спільний результат групи:';rows.slice(0,target).forEach((row,index)=>{const item=document.createElement('li');item.className='leaderboard-row';const rank=document.createElement('span');rank.className='leaderboard-rank';rank.textContent=String(index+1);const avatar=document.createElement('span');avatar.className='leaderboard-avatar';avatar.textContent=ROUTE_AVATARS.find(entry=>entry[0]===row.avatarId)?.[1]||'⭐';const name=document.createElement('b');name.textContent=row.name||'Учасник';const score=document.createElement('strong');score.textContent=(Number(row.score)||0)+' балів';item.append(rank,avatar,name,score);list.appendChild(item)});if(routeLeaderboardPoll){clearInterval(routeLeaderboardPoll);routeLeaderboardPoll=null}}
 function setGlobalStatus(message,isError){
  $('modeNotice').textContent=message;
  $('modeNotice').classList.toggle('note-ok',!isError);
@@ -180,7 +181,7 @@ async function loadGlobal(showError){
   state.summary=data;
   state.summaryError='';
   const liveCount=$('liveCount');if(liveCount)liveCount.textContent=String(data.participants||0);
-  if(MODE==='route')renderLeaderboard(data.leaderboard||[]);
+  if(MODE==='route')renderLeaderboard(data.leaderboard||[],data.leaderboardCount,data.expectedParticipants);
   renderCharts(data);
   setGlobalStatus('Показані спільні анонімні відповіді. Діаграми оновлюються після кожного вибору.',false);
  }catch(error){
@@ -219,6 +220,7 @@ async function finish(){
  renderCharts(state.summary);
  confetti();
  await loadGlobal(true);
+ if(MODE==='route'&&Number(state.summary?.leaderboardCount||0)<EXPECTED_ROUTE_PARTICIPANTS&&!routeLeaderboardPoll)routeLeaderboardPoll=setInterval(()=>loadGlobal(false),10000);
 }
 $('again').onclick=()=>{
  state.answers=[];
