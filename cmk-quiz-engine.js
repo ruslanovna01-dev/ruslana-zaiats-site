@@ -1,9 +1,10 @@
 (()=>{'use strict';
 const MODE=document.body.dataset.quiz,CONFIG=window.CMK_DATA[MODE],API=(window.CMK_API_URL||'').replace(/\/$/,'');
-const Q=CONFIG.questions,state={step:0,answers:[],submitted:false,summary:null,summaryLoading:false,summaryError:'',saving:false,name:'',avatar:'',shipSlots:Array(6).fill(null),pendingFlag:'',draggedFlag:'',sound:true};
+const Q=CONFIG.questions,state={step:0,answers:[],submitted:false,summary:null,summaryLoading:false,summaryError:'',saving:false,name:'',avatar:'',surname:'',group:'',startedAt:0,teacherSaveStatus:'',shipSlots:Array(6).fill(null),pendingFlag:'',draggedFlag:'',sound:true};
 const $=id=>document.getElementById(id),answersEl=$('answers');
 const ROUTE_SKILLS={technology:'Технології харчових продуктів',quality:'Якість і харчова безпечність',production:'Організація виробництва',digital:'Цифрові технології та облік',innovation:'Розроблення рецептур і дослідження',teamwork:'Комунікація та командна робота'};
 const ROUTE_AVATARS=[['strawberry','🍓'],['lemon','🍋'],['cupcake','🧁'],['pretzel','🥨'],['anchor','⚓'],['wave','🌊'],['star','⭐'],['dolphin','🐬']];
+let routeLeaderboardPoll=null;
 let audioContext=null;
 function tone(freq=620,duration=.11,type='sine',gain=.035){if(MODE!=='route'||!state.sound)return;try{audioContext=audioContext||(window.AudioContext?new AudioContext():null);if(!audioContext)return;if(audioContext.state==='suspended')audioContext.resume();const oscillator=audioContext.createOscillator(),volume=audioContext.createGain();oscillator.type=type;oscillator.frequency.value=freq;volume.gain.setValueAtTime(gain,audioContext.currentTime);volume.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);oscillator.connect(volume);volume.connect(audioContext.destination);oscillator.start();oscillator.stop(audioContext.currentTime+duration)}catch{}}
 function fanfare(){[523,659,784,1047].forEach((frequency,index)=>setTimeout(()=>tone(frequency,.2,'triangle',.06),index*115))}
@@ -32,7 +33,7 @@ if(MODE==='final'){
  photo.addEventListener('error',()=>{photo.hidden=true});
  photo.src=photo.dataset.src;
 }
-$('start').onclick=()=>{if(MODE==='route'){const name=$('participantName').value.trim();if(!/^[\p{L}\p{M}][\p{L}\p{M} ’'ʼ-]{0,29}$/u.test(name)){$('profileError').textContent='Вкажи ім’я літерами, без прізвища.';$('participantName').focus();return}if(!state.avatar){$('profileError').textContent='Обери аватарку, щоб відрізняти свій результат від інших.';return}state.name=name;state.shipSlots.fill(null);state.pendingFlag='';state.answers=[];$('profileError').textContent='';tone(540,.11,'triangle')} $('intro').classList.add('hidden');$('quiz').classList.remove('hidden');renderQ();loadGlobal(true);window.scrollTo({top:0,behavior:'smooth'})};
+$('start').onclick=()=>{if(MODE==='route'){const name=$('participantName').value.trim(),surname=$('participantSurname').value.trim(),group=$('participantGroup').value.trim();if(!/^[\p{L}\p{M}][\p{L}\p{M} ’'ʼ-]{0,29}$/u.test(name)){$('profileError').textContent='Вкажи ім’я літерами.';$('participantName').focus();return}if(!/^[\p{L}\p{M}][\p{L}\p{M} ’'ʼ-]{0,59}$/u.test(surname)){$('profileError').textContent='Вкажи прізвище, щоб викладач міг знайти твій результат.';$('participantSurname').focus();return}if(!state.avatar){$('profileError').textContent='Обери аватарку, щоб відрізняти свій результат від інших.';return}state.name=name;state.surname=surname;state.group=group||'Не зазначено';state.startedAt=Date.now();state.shipSlots.fill(null);state.pendingFlag='';state.answers=[];$('profileError').textContent='';tone(540,.11,'triangle')} $('intro').classList.add('hidden');$('quiz').classList.remove('hidden');renderQ();loadGlobal(true);window.scrollTo({top:0,behavior:'smooth'})};
 const soundToggle=$('soundToggle');if(soundToggle)soundToggle.onclick=()=>{state.sound=!state.sound;soundToggle.textContent=state.sound?'🔊 Звук увімкнено':'🔈 Звук вимкнено';soundToggle.setAttribute('aria-pressed',state.sound?'true':'false');if(state.sound)tone(700,.1,'triangle')};
 $('previous').onclick=()=>{if(state.saving)return;if(state.step>0){state.step--;renderQ();loadGlobal(true)}else{$('quiz').classList.add('hidden');$('intro').classList.remove('hidden')}};
 $('next').onclick=async()=>{if(state.saving)return;if(state.answers[state.step]==null){$('warn').textContent=MODE==='route'&&state.step===Q.length-1?'Підніми хоча б один прапорець на вітрилі.':'Оберіть відповідь, щоб продовжити.';return}if(state.step<Q.length-1){tone(560,.08);state.step++;renderQ();loadGlobal(true)}else if(MODE==='route')await finishRoute();else finish()};
@@ -135,7 +136,7 @@ function renderQuestionResults(){
  }
  questionResults.appendChild(card);
 }
-function renderLeaderboard(rows){const list=$('leaderboardList'),note=$('leaderboardNote');if(!list||!note)return;list.replaceChildren();if(!Array.isArray(rows)||!rows.length){note.textContent='Ще немає завершених маршрутів. Твій результат стане першим у списку.';return}note.textContent='Завершені маршрути · '+rows.length+' учасник'+(rows.length===1?'':'ів');rows.forEach((row,index)=>{const item=document.createElement('li');item.className='leaderboard-row';const rank=document.createElement('span');rank.className='leaderboard-rank';rank.textContent=String(index+1);const avatar=document.createElement('span');avatar.className='leaderboard-avatar';avatar.textContent=ROUTE_AVATARS.find(entry=>entry[0]===row.avatarId)?.[1]||'⭐';const name=document.createElement('b');name.textContent=row.name||'Учасник';const score=document.createElement('strong');score.textContent=(Number(row.score)||0)+' балів';item.append(rank,avatar,name,score);list.appendChild(item)})}
+function renderLeaderboard(rows,completedCount){const list=$('leaderboardList'),note=$('leaderboardNote');if(!list||!note)return;list.replaceChildren();if(!Array.isArray(rows)||!rows.length){list.hidden=true;note.textContent='Ще немає завершених маршрутів. Тут з’являться результати учасників після проходження.';return}list.hidden=false;const count=Number(completedCount)||rows.length;note.textContent='Завершені маршрути · '+count+' учасник'+(count===1?'':'ів');rows.forEach((row,index)=>{const item=document.createElement('li');item.className='leaderboard-row';const rank=document.createElement('span');rank.className='leaderboard-rank';rank.textContent=String(index+1);const avatar=document.createElement('span');avatar.className='leaderboard-avatar';avatar.textContent=ROUTE_AVATARS.find(entry=>entry[0]===row.avatarId)?.[1]||'⭐';const name=document.createElement('b');name.textContent=row.name||'Учасник';const score=document.createElement('strong');score.textContent=(Number(row.score)||0)+' балів';item.append(rank,avatar,name,score);list.appendChild(item)})}
 function setGlobalStatus(message,isError){
  $('modeNotice').textContent=message;
  $('modeNotice').classList.toggle('note-ok',!isError);
@@ -180,7 +181,7 @@ async function loadGlobal(showError){
   state.summary=data;
   state.summaryError='';
   const liveCount=$('liveCount');if(liveCount)liveCount.textContent=String(data.participants||0);
-  if(MODE==='route')renderLeaderboard(data.leaderboard||[]);
+  if(MODE==='route')renderLeaderboard(data.leaderboard||[],data.leaderboardCount);
   renderCharts(data);
   setGlobalStatus('Показані спільні анонімні відповіді. Діаграми оновлюються після кожного вибору.',false);
  }catch(error){
@@ -194,7 +195,8 @@ async function loadGlobal(showError){
 }
 async function saveAnswer(index,completion={}){if(!API)throw new Error('Спільний сервер результатів не підключений.');const response=await fetch(API+'/api/poll-responses',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({poll:MODE,questionIndex:state.step,optionIndex:index,token:getToken(),...completion})});const data=await response.json().catch(()=>({}));if(!response.ok||data.ok!==true)throw new Error(data.error||'Не вдалося зберегти відповідь.');await loadGlobal(false)}
 async function selectAnswer(index){if(state.saving)return;state.answers[state.step]=index;state.summaryError='';state.saving=true;renderQ();tone(760,.09,'triangle');try{await saveAnswer(index)}catch(error){state.summaryError=error.message||'Не вдалося зберегти відповідь. Перевірте з’єднання й спробуйте ще раз.';setGlobalStatus(state.summaryError,true)}finally{state.saving=false;renderQ()}}
-async function finishRoute(){if(state.saving)return;const flags=selectedShipFlags();if(!flags.length)return;state.saving=true;renderQ();setGlobalStatus('Зберігаємо твій результат і підсумок групи…',false);try{await saveAnswer(state.answers[state.step],{completed:true,participantName:state.name,avatarId:state.avatar,score:flags.length*10,shipFlags:flags});state.saving=false;await finish()}catch(error){state.saving=false;state.summaryError=error.message||'Не вдалося зберегти підсумок. Спробуй ще раз.';setGlobalStatus(state.summaryError,true);renderQ()}}
+async function submitTeacherResult(payload){const endpoint=window.CMK_TEACHER_LOG_ENDPOINT;if(!endpoint)throw new Error('Журнал викладача не налаштований.');await fetch(endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})}
+async function finishRoute(){if(state.saving)return;const flags=selectedShipFlags();if(!flags.length)return;state.saving=true;renderQ();setGlobalStatus('Зберігаємо твій результат і підсумок групи…',false);try{await saveAnswer(state.answers[state.step],{completed:true,participantName:state.name,avatarId:state.avatar,score:flags.length*10,shipFlags:flags})}catch(error){state.saving=false;state.summaryError=error.message||'Не вдалося зберегти підсумок. Спробуй ще раз.';setGlobalStatus(state.summaryError,true);renderQ();return}try{await submitTeacherResult({timestamp:new Date().toISOString(),surname:state.surname,firstName:state.name,group:state.group||'Не зазначено',gameId:'education-route',gameTitle:CONFIG.title,raw12:flags.length,rawScore:flags.length*10,totalQuestions:Q.length,percent:Math.round(flags.length*100/6),ects:'Профорієнтаційний маршрут',correctCount:state.answers.filter(value=>value!=null).length,timeSeconds:Math.round((Date.now()-state.startedAt)/1000),answers:state.answers,details:{score:flags.length*10,competencies:flags.map(key=>ROUTE_SKILLS[key])},mistakes:[]});state.teacherSaveStatus='saved'}catch(error){state.teacherSaveStatus='failed'}state.saving=false;await finish()}
 function confetti(){
  for(let i=0;i<80;i++){
   const p=document.createElement('i');
@@ -218,6 +220,7 @@ async function finish(){
  renderCharts(state.summary);
  confetti();
  await loadGlobal(true);
+ if(MODE==='route'&&!routeLeaderboardPoll)routeLeaderboardPoll=setInterval(()=>loadGlobal(false),10000);
 }
 $('again').onclick=()=>{
  state.answers=[];

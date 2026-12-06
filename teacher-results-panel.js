@@ -1,0 +1,16 @@
+(()=>{'use strict';
+const RESULTS_PAGE='teacher-results.html';
+if(document.querySelector('.teacher-results-entry'))return;
+const section=document.createElement('section');
+section.className='teacher-results-entry';
+const link=document.createElement('a');
+link.className='teacher-results-link';
+link.href=new URL(RESULTS_PAGE,document.baseURI).href;
+link.textContent='🔐 Переглянути результати проходження · для викладача';
+const note=document.createElement('p');
+note.className='teacher-results-note';
+note.textContent='Повні прізвища й результати доступні після входу викладача. У спільному рейтингу студентам показуються лише ім’я, аватар і бали.';
+section.append(link,note);
+const main=document.querySelector('main');
+(main||document.body).append(section);
+})();
