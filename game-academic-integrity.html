@@ -73,6 +73,33 @@ body{background:radial-gradient(circle at 4% 6%,#f2c5a544,transparent 25%),radia
 .check-row{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:14px}.check-answer{border:1px solid #e2c4b0;border-radius:12px;padding:10px 15px;font-weight:850}.check-answer:disabled:not([hidden]){opacity:.62}
 .answer-feedback{margin:0;padding:12px 14px;border:1px solid #e7d3c5;border-left:4px solid #b75045;border-radius:12px;line-height:1.5}.answer-feedback.bad{border-color:#edc4bd;border-left-color:#b84747;background:#fff1ef;color:#6b3438}
 
+
+/* Полірований вступ, відеоблок і вибір аватарки */
+.intro-media{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr);gap:26px;align-items:center;min-width:0;padding:24px;margin:16px 0;border-radius:24px}
+.intro-media>div:first-child{min-width:0}
+.intro-media h2{font-size:clamp(22px,2.4vw,30px);line-height:1.16;margin:10px 0}
+.intro-media .note{max-width:34rem}
+.video-frame{position:relative;width:100%;min-width:0;aspect-ratio:16/9;height:auto;overflow:hidden;border-radius:18px;background:#1d1720;border:1px solid #d9b8a9;box-shadow:0 12px 30px #4c263222}
+.video-frame iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+#intro.panel{border-color:#e8cdbb}
+#intro .start{align-items:center}
+#intro .start>div{max-width:690px;min-width:0}
+#intro .identity{margin-top:18px;gap:14px}
+#intro .field input{min-height:46px}
+#introError{margin-top:14px}
+.avatar-field{margin-top:20px;padding:18px 0 0;border-top:1px solid #ecd5c9}
+.avatar-field>label{display:block;font-size:14px;font-weight:850;margin-bottom:8px}
+.avatar-choices{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.avatar-option{width:50px;height:50px;display:grid;place-items:center;border:1px solid #e2c7b8;border-radius:15px;background:linear-gradient(145deg,#fffdfb,#fff4e8);font-size:24px;line-height:1;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;background-color:#fff;box-shadow:0 3px 9px #713f2410}
+.avatar-option:hover{transform:translateY(-2px);border-color:#bb6048;box-shadow:0 7px 15px #91482b1a}
+.avatar-option.selected{background:linear-gradient(145deg,#c35f4b,#e6a13c);border-color:#a94d43;color:#fff;box-shadow:0 0 0 3px #b7504520,0 7px 16px #91482b20;transform:translateY(-2px)}
+.avatar-option:focus-visible{outline:3px solid #e9a93c;outline-offset:2px}
+.sound-toggle{border:1px solid #ecd5c9;border-radius:999px;padding:7px 12px;background:#fff1e1;color:#50324b;font-weight:750;cursor:pointer}
+.sound-toggle:hover{background:#fbe4cf}
+@media(max-width:800px){.intro-media{grid-template-columns:1fr;gap:14px}.video-frame{max-width:none}}
+@media(max-width:720px){#intro .start{align-items:stretch}.avatar-choices{gap:8px}.avatar-option{width:46px;height:46px;font-size:22px}.station-map{grid-template-columns:repeat(2,minmax(0,1fr))}.station:after{display:none}.topbar{top:4px}}
+@media(max-width:420px){.panel{padding:18px}.intro-media{padding:18px}.start{gap:14px}.btn{width:100%}.avatar-option{width:42px;height:42px}}
+
 </style>
 <link rel="stylesheet" href="teacher-results-panel.css?v=20261206-1"></head>
 <body>
