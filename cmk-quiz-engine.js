@@ -138,31 +138,33 @@ function renderQuestionResults(){
 }
 function renderLeaderboard(rows,completedCount){const list=$('leaderboardList'),note=$('leaderboardNote');if(!list||!note)return;list.replaceChildren();if(!Array.isArray(rows)||!rows.length){list.hidden=true;note.textContent='Ще немає завершених маршрутів. Тут з’являться результати учасників після проходження.';return}list.hidden=false;const count=Number(completedCount)||rows.length;note.textContent='Завершені маршрути · '+count+' учасник'+(count===1?'':'ів');rows.forEach((row,index)=>{const item=document.createElement('li');item.className='leaderboard-row';const rank=document.createElement('span');rank.className='leaderboard-rank';rank.textContent=String(index+1);const avatar=document.createElement('span');avatar.className='leaderboard-avatar';avatar.textContent=ROUTE_AVATARS.find(entry=>entry[0]===row.avatarId)?.[1]||'⭐';const name=document.createElement('b');name.textContent=row.name||'Учасник';const score=document.createElement('strong');score.textContent=(Number(row.score)||0)+' балів';item.append(rank,avatar,name,score);list.appendChild(item)})}
 function setGlobalStatus(message,isError){
- $('modeNotice').textContent=message;
- $('modeNotice').classList.toggle('note-ok',!isError);
+ ['modeNotice','publicModeNotice'].forEach(id=>{const el=$(id);if(!el)return;el.textContent=message;el.classList.toggle('note-ok',!isError)});
 }
 function renderCharts(summary){
- $('chartWrap').innerHTML='';
+ const containers=['chartWrap','publicChartWrap'].map(id=>$(id)).filter(Boolean);
+ containers.forEach(container=>container.replaceChildren());
  if(!summary||!Array.isArray(summary.questions)){
   const note=document.createElement('p');
   note.className='chart-empty';
   note.textContent='Спільні результати поки не завантажені.';
-  $('chartWrap').appendChild(note);
+  containers.forEach(container=>container.appendChild(note.cloneNode(true)));
   return;
  }
  Q.forEach((q,index)=>{
   const stats=summary.questions[index]||{total:0,options:q[1].map(()=>0)};
-  const block=document.createElement('section');
-  block.className='chart-card';
-  const title=document.createElement('h3');
-  title.className='chart-title';
-  title.textContent=q[0];
-  const count=document.createElement('p');
-  count.className='chart-count';
-  count.textContent=stats.total+' відповідей на це запитання';
-  block.append(title,count);
-  appendBars(block,index,stats);
-  $('chartWrap').appendChild(block);
+  containers.forEach(container=>{
+   const block=document.createElement('section');
+   block.className='chart-card';
+   const title=document.createElement('h3');
+   title.className='chart-title';
+   title.textContent=q[0];
+   const count=document.createElement('p');
+   count.className='chart-count';
+   count.textContent=stats.total+' відповідей на це запитання';
+   block.append(title,count);
+   appendBars(block,index,stats);
+   container.appendChild(block);
+  });
  });
 }
 async function loadGlobal(showError){
@@ -180,7 +182,7 @@ async function loadGlobal(showError){
   if(!response.ok||data.ok!==true)throw new Error(data.error||'Не вдалося завантажити спільні результати.');
   state.summary=data;
   state.summaryError='';
-  const liveCount=$('liveCount');if(liveCount)liveCount.textContent=String(data.participants||0);
+  ['liveCount','publicLiveCount'].forEach(id=>{const count=$(id);if(count)count.textContent=String(data.participants||0)});
   if(MODE==='route')renderLeaderboard(data.leaderboard||[],data.leaderboardCount);
   renderCharts(data);
   setGlobalStatus('Показані спільні анонімні відповіді. Діаграми оновлюються після кожного вибору.',false);
@@ -232,4 +234,6 @@ $('again').onclick=()=>{
  window.scrollTo({top:0,behavior:'smooth'});
 };
 $('refresh').onclick=()=>loadGlobal(true);
+const publicRefresh=$('publicRefresh');if(publicRefresh)publicRefresh.onclick=()=>loadGlobal(true);
+if(MODE==='live'||MODE==='final')loadGlobal(false);
 })();
