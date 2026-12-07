@@ -4,36 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Результати квестів — вхід викладача</title>
-<link rel="stylesheet" href="teacher-results-panel.css?v=20261206-2">
+<title>Панель викладача — результати квестів</title>
 <style>
 :root{font-family:Arial,sans-serif;color:#16384a;background:#f3f7f8}
 *{box-sizing:border-box}
 body{margin:0;padding:24px}
 main{max-width:1180px;margin:0 auto}
-header,.info,.journal{border:1px solid #d5e1e5;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(26,61,77,.07)}
+header,.info,.panel,.quest-card{border:1px solid #d5e1e5;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(26,61,77,.07)}
 header{padding:22px 24px;margin-bottom:14px}
 h1{margin:0 0 8px;color:#133f58;font-size:clamp(1.4rem,3vw,2rem)}
+h2{margin:0 0 12px;color:#133f58}
 header p,.info p{margin:0;color:#5d6d75;line-height:1.55}
 .info{padding:16px 20px;margin-bottom:14px;background:#f9fbfc}
-.journal{padding:10px;overflow:hidden}
-iframe{display:block;width:100%;height:min(78vh,900px);min-height:620px;border:0;border-radius:12px;background:#fff}
-@media(max-width:640px){body{padding:12px}.info,header{padding:16px}.journal{padding:5px}iframe{height:78vh;min-height:540px}}
+.panel{padding:18px;margin-bottom:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;background:#14546d;color:#fff;text-decoration:none;font-weight:700;border:0}
+.btn.alt{background:#fff;color:#14546d;border:1px solid #b9ced6}
+.account{font-weight:700;color:#14546d}
+.quest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.quest-card{padding:16px;box-shadow:none}
+.quest-card h3{margin:0 0 8px;color:#173f55;font-size:18px}
+.quest-card p{margin:0 0 12px;color:#63757e;font-size:14px;line-height:1.45}
+.quest-actions{display:flex;gap:8px;flex-wrap:wrap}
+.quest-actions a{font-size:13px}
+.status{font-size:13px;color:#6d7f87;margin:0 0 12px}
+.small{font-size:12px;color:#74858d}
+@media(max-width:640px){body{padding:12px}.info,header,.panel{padding:16px}.btn{width:100%}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1>Результати проходження квестів</h1>
-<p>Іменні результати інтерактивів призначені для викладача й відкриваються через особистий Google-акаунт.</p>
+<h1>Панель викладача · усі квести</h1>
+<p>Єдиний вхід до іменних результатів та швидкий перехід до всіх інтерактивних квестів.</p>
 </header>
-<section class="info" aria-label="Інформація про доступ">
-<p>Відкриті сторінки показують лише зведені відповіді без імен. Повні результати мають залишатися у викладацькому журналі.</p>
+
+<section class="info">
+<p>Основний акаунт для роботи з результатами: <span class="account">zaiats.ruslana@vpu26.net</span>. Особистий акаунт для цього кабінету більше не вважається основним.</p>
 </section>
-<p style="margin:0 0 14px"><a href="https://script.google.com/macros/s/AKfycbwcmIe_NwtyZMpT2MtzX2TYgPP-pVrGck33Jy_8H44DxwEZwf_h2ayfPikIZi2QtuHL/exec?view=teacher" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;background:#14546d;color:#fff;text-decoration:none;font-weight:700">Відкрити журнал в окремій вкладці</a></p>
-<section class="info" aria-label="Як відкрити журнал">
-<p>Відкрийте журнал окремою вкладкою за кнопкою вище й увійдіть до особистого Google-акаунта викладача. Вбудований перегляд Google не завантажився, тому окрема вкладка є основним способом доступу.</p>
+
+<section class="panel">
+<h2>Єдиний журнал результатів</h2>
+<p class="status">У журналі мають зберігатися повні ПІБ, група, назва квесту та підсумковий результат. Квести відкриваються окремо, журнал — тільки для викладача.</p>
+<div class="actions">
+<a class="btn" href="https://script.google.com/macros/s/AKfycbwcmIe_NwtyZMpT2MtzX2TYgPP-pVrGck33Jy_8H44DxwEZwf_h2ayfPikIZi2QtuHL/exec?view=teacher" target="_blank" rel="noopener noreferrer">Відкрити єдиний журнал</a>
+<a class="btn alt" href="https://docs.google.com/spreadsheets/d/1ONKOyP3ktXlEm_I1-sYEEBSZZ7ivdfDMyu-9t97neAg/edit" target="_blank" rel="noopener noreferrer">Чесний вибір · таблиця</a>
+<a class="btn alt" href="https://docs.google.com/spreadsheets/d/1o7xB8l1XcGYGyANknLgDuCO3dGdeVXXn35qTgwWHVv8/edit" target="_blank" rel="noopener noreferrer">Риба та морепродукти · таблиця</a>
+</div>
+</section>
+
+<section class="panel">
+<h2>Квести</h2>
+<p class="status" id="catalogStatus">Оновлюю список квестів…</p>
+<div class="quest-grid" id="questGrid"></div>
+<p class="small">Список формується з файлів квестів у репозиторії, тому нові квести з типовими назвами <b>quest-…</b>, <b>game-…</b> та <b>…-game.html</b> з’являються тут без ручного додавання картки.</p>
 </section>
 </main>
+
+<script>
+(async()=>{
+  const owner="ruslanovna01-dev",repo="ruslana-zaiats-site",grid=document.getElementById("questGrid"),status=document.getElementById("catalogStatus");
+  const journal="https://script.google.com/macros/s/AKfycbwcmIe_NwtyZMpT2MtzX2TYgPP-pVrGck33Jy_8H44DxwEZwf_h2ayfPikIZi2QtuHL/exec?view=teacher";
+  const allowed=p=>/\.html$/i.test(p)&&(/(^|\/)quest-/i.test(p)||/(^|\/)game-/i.test(p)||/-game\.html$/i.test(p)||/(^|\/)education-route\.html$/i.test(p));
+  try{
+    const tree=await fetch("https://api.github.com/repos/"+owner+"/"+repo+"/git/trees/main?recursive=1",{cache:"no-store"}).then(r=>r.json());
+    const files=(tree.tree||[]).filter(x=>x.type==="blob"&&allowed(x.path)).map(x=>x.path).sort((a,b)=>a.localeCompare(b,"uk"));
+    const cards=await Promise.all(files.map(async path=>{
+      let title=path.replace(/\.html$/i,"").replace(/[-_]/g," ");
+      let gameId="";
+      try{
+        const txt=await fetch("https://raw.githubusercontent.com/"+owner+"/"+repo+"/main/"+path,{cache:"no-store"}).then(r=>r.text());
+        const t=txt.match(/<title>([^<]+)<\/title>/i); if(t) title=t[1].replace(/\s*\|.*$/,"").trim();
+        const g=txt.match(/(?:const|var)\s+GAME_ID\s*=\s*["']([^"']+)["']/); if(g) gameId=g[1];
+      }catch(e){}
+      return {path,title,gameId};
+    }));
+    grid.replaceChildren();
+    cards.forEach(item=>{
+      const card=document.createElement("article");card.className="quest-card";
+      const h=document.createElement("h3");h.textContent=item.title;
+      const p=document.createElement("p");p.textContent=item.gameId?"Код квесту: "+item.gameId:"Інтерактивний квест";
+      const a1=document.createElement("a");a1.className="btn alt";a1.href=item.path;a1.target="_blank";a1.rel="noopener";a1.textContent="Відкрити квест";
+      const a2=document.createElement("a");a2.className="btn";a2.href=journal+(item.gameId?"&gameId="+encodeURIComponent(item.gameId):"");a2.target="_blank";a2.rel="noopener";a2.textContent="Результати";
+      const acts=document.createElement("div");acts.className="quest-actions";acts.append(a1,a2);
+      card.append(h,p,acts);grid.appendChild(card);
+    });
+    status.textContent=cards.length?"Знайдено квестів: "+cards.length+". Каталог оновлюється автоматично з репозиторію.":"Квести не знайдено.";
+  }catch(e){
+    status.textContent="Не вдалося оновити каталог. Єдиний журнал вище залишається доступним.";
+  }
+})();
+</script>
 </body>
 </html>
