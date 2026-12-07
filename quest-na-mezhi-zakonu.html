@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#25131b">
+<title>Квест «На межі закону» | 42 група</title>
+<style>
+:root{--bg:#160f14;--panel:#21161d;--panel2:#2c1b24;--wine:#7a2f46;--wine2:#542033;--copper:#d2a46e;--cream:#f8efe4;--muted:#cbb9bf;--line:#5d3a49;--good:#78c89b;--bad:#ef8d9d;--blue:#86b8d9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0,#3a1b2a 0,#160f14 42%,#0f0c10 100%);color:var(--cream);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}.wrap{max-width:1050px;margin:auto;padding:0 20px}.top{position:sticky;top:0;z-index:20;background:#120d11e8;backdrop-filter:blur(12px);border-bottom:1px solid #563444}.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:12px;padding-bottom:12px}.brand{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--copper)}.pill{font-size:12px;border:1px solid #6d4757;border-radius:999px;padding:7px 10px;color:#eadbe0}
+.hero{padding:58px 0 26px}.eyebrow{color:var(--copper);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{font:700 clamp(46px,8vw,92px)/.96 Georgia,serif;margin:14px 0 18px;letter-spacing:-.045em}.hero h1 span{color:#d193a7}.hero p{max-width:760px;color:#dac9cf;font-size:18px}.hero-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:18px;align-items:stretch}.visual{min-height:280px;border:1px solid #6a4454;background:linear-gradient(145deg,#4f2133,#28151f);border-radius:24px;display:grid;place-items:center;position:relative;overflow:hidden}.visual:before,.visual:after{content:"";position:absolute;border:1px solid #d2a46e35;border-radius:50%}.visual:before{width:250px;height:250px}.visual:after{width:350px;height:350px}.shield{position:relative;z-index:2;width:150px;height:175px;border:3px solid var(--copper);clip-path:polygon(50% 0,94% 16%,88% 66%,50% 100%,12% 66%,6% 16%);display:grid;place-items:center;color:var(--copper);font-size:50px;font-weight:900}.card{background:linear-gradient(180deg,#251820,#1b1218);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,30px);box-shadow:0 24px 60px #0006}.start{display:grid;gap:15px}.start label{font-size:13px;color:var(--muted);font-weight:700}.start input{width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;border:1px solid #654253;background:#130d11;color:var(--cream);outline:none}.start input:focus{border-color:var(--copper);box-shadow:0 0 0 3px #d2a46e20}.primary,.secondary{border-radius:12px;padding:12px 16px;min-height:48px;font-weight:800}.primary{border:0;background:linear-gradient(135deg,#9a3f5b,#6a2940);color:white}.primary:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}.secondary{background:#1b1117;color:var(--cream);border:1px solid #6a4454}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.meta div{padding:14px;border-radius:16px;background:#1c1218;border:1px solid #4a303c}.meta b{font:700 30px Georgia,serif;color:var(--copper);display:block}.meta small{color:var(--muted)}
+.game{display:none;padding:20px 0 50px}.hud{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;margin-bottom:12px}.hudbox{background:#1a1117;border:1px solid #4d3140;border-radius:14px;padding:10px 13px}.hudbox small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.hudbox b{font-size:20px}.progress{height:7px;background:#351f2a;border-radius:99px;overflow:hidden;margin-bottom:18px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a84c68,var(--copper));transition:width .3s}
+.case{overflow:hidden}.casehead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}.casehead .tag{color:var(--copper);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.casehead h2{font:700 clamp(28px,4vw,42px)/1.08 Georgia,serif;margin:7px 0 0}.casehead .count{font:700 20px Georgia,serif;color:#cda5b3;border:1px solid #5d3a49;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;flex:none}
+.prompt{font-size:19px;font-weight:650;margin:4px 0 18px}.options{display:grid;gap:10px}.option{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#171015;color:var(--cream);border:1px solid #5a3948;border-radius:14px;padding:13px}.option:hover:not(:disabled){border-color:#b6748b;background:#24151d}.option.correct{border-color:#4d9e72;background:#163123}.option.wrong{border-color:#c75f70;background:#391820}.letter{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#3c2531;color:var(--copper);font-weight:900;flex:none}.option.correct .letter{background:#275d40;color:#dff9e9}.option.wrong .letter{background:#7c2b3a;color:#fff}.feedback{display:none;margin-top:16px;border-left:4px solid var(--copper);background:#1a1117;padding:15px 16px;border-radius:0 14px 14px 0}.feedback.good{border-color:var(--good)}.feedback.bad{border-color:var(--bad)}.feedback strong{display:block;font-size:18px;margin-bottom:5px}.feedback p{margin:0;color:#d8c6cc}.actions{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}.source-note{color:#a9959c;font-size:12px}
+.order{display:grid;gap:8px}.order-row{display:grid;grid-template-columns:42px 1fr 44px 44px;gap:8px;align-items:center;background:#171015;border:1px solid #5a3948;border-radius:13px;padding:8px}.order-row b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#3a2430;color:var(--copper)}.order-row button{height:36px;border-radius:9px;border:1px solid #5a3948;background:#271821;color:#fff}.order-row button:hover{border-color:var(--copper)}
+.result{display:none;padding:24px 0 60px}.resultgrid{display:grid;grid-template-columns:1fr 240px;gap:24px;align-items:center}.result h2{font:700 clamp(38px,6vw,66px)/1 Georgia,serif;margin:10px 0}.result p{color:#d3c0c7}.ring{width:210px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--wine) var(--pct),#3a2630 0);position:relative;margin:auto}.ring:before{content:"";position:absolute;inset:18px;border-radius:50%;background:#1d1319}.ring div{position:relative;text-align:center}.ring b{display:block;font:700 54px Georgia,serif;color:var(--copper)}.ring small{color:var(--muted)}.contacts{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.contacts a,.contacts div{display:block;text-decoration:none;background:#1a1117;border:1px solid #4e3240;border-radius:15px;padding:13px;color:#f4e8ec}.contacts b{color:var(--copper);display:block;font-size:20px}.footer{border-top:1px solid #49303b;padding:22px 0 42px;color:#aa959d;font-size:12px}.footer a{color:#d8af7d}.warning{margin:18px 0 0;padding:12px 14px;border-radius:14px;background:#321a24;border:1px solid #6b3a4d;color:#ead7dd;font-size:13px}
+@media(max-width:800px){.hero-grid,.resultgrid{grid-template-columns:1fr}.visual{min-height:210px}.hud{grid-template-columns:1fr 1fr}.hud .hudbox:first-child{grid-column:1/-1}.contacts{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}.casehead .count{width:44px;height:44px}.order-row{grid-template-columns:34px 1fr 40px 40px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{.top,.primary,.secondary,.actions,.visual{display:none!important}body{background:white;color:#111}.card,.hudbox{box-shadow:none;border-color:#aaa;background:white;color:#111}.result{display:block!important}.contacts a,.contacts div{color:#111;background:white}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><div class="brand">42 група • виховний захід</div><div class="pill">«16 днів проти насильства»</div></div></div>
+
+<main class="wrap">
+<section class="hero" id="startScreen">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Інтерактивний правозахисний квест</div>
+      <h1>На межі<br><span>закону.</span></h1>
+      <p>Розпізнай ситуацію, обери безпечне рішення й одразу отримай пояснення. Квест присвячений запобіганню домашньому насильству, захисту прав людини та алгоритмам звернення по допомогу.</p>
+      <div class="meta">
+        <div><b>12</b><small>ситуацій</small></div>
+        <div><b>03</b><small>етапи</small></div>
+        <div><b>120</b><small>максимум балів</small></div>
+      </div>
+    </div>
+    <div class="card start">
+      <div class="visual"><div class="shield">!</div></div>
+      <label>Прізвище та ім’я
+        <input id="name" autocomplete="name" placeholder="Наприклад, Іваненко Марія">
+      </label>
+      <button class="primary" id="startBtn">Розпочати розслідування →</button>
+      <div class="source-note">Результат зберігається лише на цьому пристрої до перезавантаження сторінки.</div>
+    </div>
+  </div>
+  <div class="warning"><b>Важливо:</b> якщо ситуація з квесту нагадує реальну небезпеку для вас або іншої людини, пріоритет — безпечне місце та звернення по допомогу, а не самостійне «з’ясування стосунків».</div>
+</section>
+
+<section class="game" id="gameScreen">
+  <div class="hud">
+    <div class="hudbox"><small>Учасник</small><b id="who">—</b></div>
+    <div class="hudbox"><small>Бали</small><b id="score">0 / 120</b></div>
+    <div class="hudbox"><small>Ситуація</small><b id="step">1 / 12</b></div>
+  </div>
+  <div class="progress"><span id="bar"></span></div>
+  <article class="card case">
+    <div class="casehead">
+      <div><div class="tag" id="sectionTag">Етап</div><h2 id="title">Ситуація</h2></div>
+      <div class="count" id="caseNo">01</div>
+    </div>
+    <div class="prompt" id="prompt"></div>
+    <div id="answerArea"></div>
+    <div class="feedback" id="feedback"><strong id="feedbackTitle"></strong><p id="feedbackText"></p></div>
+    <div class="actions">
+      <span class="source-note" id="legalNote"></span>
+      <button class="primary" id="nextBtn" style="display:none">Наступна ситуація →</button>
+    </div>
+  </article>
+</section>
+
+<section class="result" id="resultScreen">
+  <div class="card resultgrid">
+    <div>
+      <div class="eyebrow">Квест завершено</div>
+      <h2 id="resultTitle">Підсумок</h2>
+      <p id="resultText"></p>
+      <div class="actions" style="justify-content:flex-start">
+        <button class="primary" id="againBtn">Пройти ще раз ↻</button>
+        <button class="secondary" onclick="window.print()">Друк / PDF</button>
+      </div>
+    </div>
+    <div class="ring" id="ring"><div><b id="finalScore">0</b><small>з 120 балів</small></div></div>
+  </div>
+
+  <div class="contacts">
+    <a href="tel:102"><b>102 / 112</b>Поліція / єдиний номер екстрених служб</a>
+    <a href="tel:1547"><b>1547</b>Урядова гаряча лінія з протидії насильству</a>
+    <a href="tel:116123"><b>116 123</b>Національна гаряча лінія</a>
+    <a href="tel:116111"><b>116 111</b>Гаряча лінія для дітей та молоді</a>
+    <a href="tel:0800213103"><b>0 800 213 103</b>Безоплатна правнича допомога</a>
+    <div><b>Безпека перш за все</b>Не ризикуйте собою заради доказів або конфронтації з кривдником.</div>
+  </div>
+</section>
+</main>
+
+<footer class="footer"><div class="wrap">
+Матеріал має освітній характер. Джерела:
+<a href="https://zakon.rada.gov.ua/laws/show/2229-19#Text" target="_blank" rel="noopener">Закон України «Про запобігання та протидію домашньому насильству»</a> •
+<a href="https://patrolpolice.gov.ua/faq/protydiya-domashnomu-nasylstvu/" target="_blank" rel="noopener">Патрульна поліція України</a> •
+<a href="https://legalaid.gov.ua/publikatsiyi/zapobigannya-ta-protydiya-domashnomu-nasylstvu/" target="_blank" rel="noopener">Безоплатна правнича допомога</a>.
+</div></footer>
+
+<script>
+(function(){
+var Q=[
+{sec:"ЕТАП 1 • РОЗПІЗНАТИ",title:"Контроль — це не турбота",prompt:"Партнер постійно перевіряє телефон, вимагає паролі, забороняє спілкуватися з друзями та погрожує, якщо людина не підкоряється. Яка форма насильства тут найбільш очевидна?",opts:["Психологічне насильство","Економічне насильство","Це просто сувора турбота"],ok:0,exp:"Погрози, приниження, переслідування та контроль, що обмежує волевиявлення людини, можуть бути проявами психологічного насильства.",note:"Закон № 2229-VIII: психологічне насильство."},
+{sec:"ЕТАП 1 • РОЗПІЗНАТИ",title:"Гроші й документи",prompt:"Людині навмисно забирають банківську картку та документи, не дозволяють працювати або навчатися. Що це може бути?",opts:["Економічне насильство","Звичайний сімейний конфлікт","Лише психологічне насильство"],ok:0,exp:"Умисне позбавлення коштів, документів або можливості працювати чи навчатися закон прямо відносить до економічного насильства.",note:"Закон № 2229-VIII: економічне насильство."},
+{sec:"ЕТАП 1 • РОЗПІЗНАТИ",title:"Фізичний вплив",prompt:"Штовхання, удари, щипання або незаконне позбавлення волі — це:",opts:["Фізичне насильство","Нормальний спосіб «заспокоїти» людину","Насильство лише тоді, коли є тяжкі травми"],ok:0,exp:"Фізичне насильство не зводиться до тяжких травм. Закон охоплює, зокрема, штовхання, удари, щипання та незаконне позбавлення волі.",note:"Закон № 2229-VIII: фізичне насильство."},
+{sec:"ЕТАП 1 • РОЗПІЗНАТИ",title:"Згода має значення",prompt:"Чи може примус до дій сексуального характеру в близьких або сімейних стосунках бути насильством?",opts:["Так. Стосунки чи шлюб не скасовують необхідності добровільної згоди","Ні, якщо люди живуть разом","Лише якщо є свідки"],ok:0,exp:"Близькі стосунки не дають права на примус. Сексуальне насильство є окремою формою домашнього насильства.",note:"Закон № 2229-VIII: сексуальне насильство."},
+{sec:"ЕТАП 1 • РОЗПІЗНАТИ",title:"Дитина-свідок",prompt:"Дитина не зазнала ударів, але регулярно бачить домашнє насильство між дорослими. Чи вважається вона постраждалою?",opts:["Так, закон визнає постраждалою і дитину-свідка","Ні, якщо насильство не спрямоване безпосередньо на неї","Лише після 16 років"],ok:0,exp:"Дитина, яка стала свідком домашнього насильства, також визнається постраждалою дитиною.",note:"Ст. 1 Закону № 2229-VIII."},
+{sec:"ЕТАП 2 • ДІЯТИ БЕЗПЕЧНО",title:"Негайна небезпека",prompt:"Є реальна загроза життю чи здоров’ю. Яка дія має бути першою?",opts:["Вийти або перейти у максимально безпечне місце та викликати 102 або 112","Самостійно доводити кривднику, що він неправий","Спочатку зняти все на відео, навіть якщо це небезпечно"],ok:0,exp:"У ситуації безпосередньої загрози першочергове завдання — зменшити ризик для життя і здоров’я та звернутися до екстрених служб.",note:"Поліція: 102 або 112."},
+{sec:"ЕТАП 2 • ДІЯТИ БЕЗПЕЧНО",title:"1547",prompt:"Для чого діє урядова гаряча лінія 1547?",opts:["Для звернень щодо домашнього насильства, насильства за ознакою статі, насильства стосовно дітей та пов’язаних питань","Лише для побутових комунальних аварій","Лише для запису до лікаря"],ok:0,exp:"1547 — урядова лінія, де можна отримати консультацію та повідомити про насильство або його загрозу.",note:"1547 працює як спеціалізована урядова гаряча лінія."},
+{sec:"ЕТАП 2 • ДІЯТИ БЕЗПЕЧНО",title:"Терміновий захист",prompt:"Хто може винести терміновий заборонний припис стосовно кривдника за наявності безпосередньої загрози?",opts:["Уповноважений підрозділ Національної поліції","Будь-який сусід","Лише роботодавець постраждалої особи"],ok:0,exp:"Терміновий заборонний припис є спеціальним заходом реагування поліції, спрямованим на негайне припинення насильства та усунення небезпеки.",note:"Ст. 25 Закону № 2229-VIII."},
+{sec:"ЕТАП 2 • ДІЯТИ БЕЗПЕЧНО",title:"Докази без ризику",prompt:"Що правильно робити з повідомленнями, фото чи іншими доказами насильства?",opts:["Зберігати їх, якщо це безпечно; не наражати себе на небезпеку заради збору доказів","Обов’язково провокувати новий конфлікт, щоб записати його","Публікувати все в соцмережах із персональними даними"],ok:0,exp:"Докази можуть бути важливими, але їх збір не повинен збільшувати ризик. Публічне поширення персональних матеріалів також може зашкодити постраждалій особі.",note:"Безпека людини важливіша за повноту доказів."},
+{sec:"ЕТАП 3 • ЗАХИСТИТИ",title:"Сімейна справа?",prompt:"«Домашнє насильство — це приватна сімейна справа, тому сторонні не повинні втручатися». Це твердження:",opts:["Хибне. Домашнє насильство є порушенням прав людини, на яке передбачене реагування","Правильне в усіх випадках","Правильне, якщо люди живуть разом давно"],ok:0,exp:"Закон передбачає державні механізми запобігання, реагування, захисту постраждалих та відповідальності кривдника.",note:"Домашнє насильство не є «приватною нормою»."},
+{sec:"ЕТАП 3 • ЗАХИСТИТИ",title:"Алгоритм безпеки",type:"order",prompt:"Розстав кроки у логічному порядку для ситуації безпосередньої небезпеки.",items:["Звернутися до поліції / екстрених служб — 102 або 112","Перейти у безпечніше місце, якщо це можливо","Після усунення негайної загрози звернутися по медичну, психологічну чи правничу допомогу","Повідомити довірену людину або гарячу лінію"],correct:["Перейти у безпечніше місце, якщо це можливо","Звернутися до поліції / екстрених служб — 102 або 112","Повідомити довірену людину або гарячу лінію","Після усунення негайної загрози звернутися по медичну, психологічну чи правничу допомогу"],exp:"Спочатку — мінімізація негайного ризику та екстрене реагування. Далі — підтримка, фіксація наслідків і правова допомога.",note:"Алгоритм навчальний: конкретні дії залежать від реальної небезпеки."},
+{sec:"ЕТАП 3 • ЗАХИСТИТИ",title:"Підтримати правильно",type:"multi",prompt:"Друг або подруга розповідає про насильство. Обери всі безпечні дії.",opts:["Спокійно вислухати без звинувачень","Серйозно поставитися до повідомлення та запропонувати допомогу зі зверненням до фахівців","Без дозволу розповісти всій групі, щоб «усі знали»","Змусити людину негайно зустрітися з кривдником і все з’ясувати"],correct:[0,1],exp:"Безпечна підтримка — вислухати, не звинувачувати, не розголошувати історію без потреби та допомогти знайти професійну підтримку. Конфронтація може збільшити ризик.",note:"За небезпеки — 102/112; 1547; 116 123; 116 111."}
+];
+
+var i=0,score=0,answered=false,participant="",orderState=[];
+var start=document.getElementById("startScreen"),game=document.getElementById("gameScreen"),result=document.getElementById("resultScreen");
+var who=document.getElementById("who"),scoreEl=document.getElementById("score"),stepEl=document.getElementById("step"),bar=document.getElementById("bar");
+var sectionTag=document.getElementById("sectionTag"),title=document.getElementById("title"),caseNo=document.getElementById("caseNo"),prompt=document.getElementById("prompt"),area=document.getElementById("answerArea");
+var fb=document.getElementById("feedback"),fbTitle=document.getElementById("feedbackTitle"),fbText=document.getElementById("feedbackText"),legal=document.getElementById("legalNote"),next=document.getElementById("nextBtn");
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function updateHud(){scoreEl.textContent=score+" / 120";stepEl.textContent=(i+1)+" / 12";bar.style.width=(i/12*100)+"%"}
+function showFeedback(ok,text){answered=true;fb.style.display="block";fb.className="feedback "+(ok?"good":"bad");fbTitle.textContent=ok?"Правильне рішення":"Розбір ситуації";fbText.textContent=text;next.style.display="inline-block";if(ok)score+=10;updateHud();next.focus({preventScroll:true})}
+function render(){
+  answered=false;fb.style.display="none";next.style.display="none";area.innerHTML="";
+  var q=Q[i];sectionTag.textContent=q.sec;title.textContent=q.title;caseNo.textContent=String(i+1).padStart(2,"0");prompt.textContent=q.prompt;legal.textContent=q.note||"";
+  updateHud();
+  if(q.type==="order"){renderOrder(q);return}
+  var box=document.createElement("div");box.className="options";
+  q.opts.forEach(function(x,idx){
+    var b=document.createElement("button");b.className="option";b.innerHTML='<span class="letter">'+String.fromCharCode(65+idx)+'</span><span>'+esc(x)+'</span>';b.onclick=function(){choose(q,idx,box)};box.appendChild(b)
+  });area.appendChild(box)
+}
+function choose(q,idx,box){
+  if(answered)return;
+  var buttons=box.querySelectorAll(".option");
+  if(q.type==="multi"){
+    buttons[idx].classList.toggle("selected");
+    buttons[idx].style.borderColor=buttons[idx].classList.contains("selected")?"#d2a46e":"#5a3948";
+    if(!document.getElementById("checkMulti")){
+      var check=document.createElement("button");check.id="checkMulti";check.className="primary";check.style.marginTop="12px";check.textContent="Перевірити вибір";check.onclick=function(){
+        if(answered)return;
+        var selected=[];buttons.forEach(function(b,j){if(b.classList.contains("selected"))selected.push(j)});
+        var ok=JSON.stringify(selected)===JSON.stringify(q.correct);
+        buttons.forEach(function(b,j){b.disabled=true;if(q.correct.indexOf(j)>=0)b.classList.add("correct");else if(selected.indexOf(j)>=0)b.classList.add("wrong")});
+        check.disabled=true;showFeedback(ok,q.exp)
+      };area.appendChild(check)
+    }
+    return;
+  }
+  buttons.forEach(function(b,j){b.disabled=true;if(j===q.ok)b.classList.add("correct");else if(j===idx)b.classList.add("wrong")});
+  showFeedback(idx===q.ok,q.exp)
+}
+function renderOrder(q){
+  orderState=q.items.slice();
+  var box=document.createElement("div");box.className="order";area.appendChild(box);
+  function draw(){
+    box.innerHTML="";
+    orderState.forEach(function(item,idx){
+      var row=document.createElement("div");row.className="order-row";
+      row.innerHTML="<b>"+(idx+1)+"</b><span>"+esc(item)+"</span>";
+      var up=document.createElement("button");up.textContent="↑";up.title="Перемістити вище";up.disabled=answered||idx===0;up.onclick=function(){var t=orderState[idx-1];orderState[idx-1]=orderState[idx];orderState[idx]=t;draw()};
+      var down=document.createElement("button");down.textContent="↓";down.title="Перемістити нижче";down.disabled=answered||idx===orderState.length-1;down.onclick=function(){var t=orderState[idx+1];orderState[idx+1]=orderState[idx];orderState[idx]=t;draw()};
+      row.appendChild(up);row.appendChild(down);box.appendChild(row)
+    });
+    if(!answered){var check=document.createElement("button");check.className="primary";check.style.marginTop="8px";check.textContent="Перевірити порядок";check.onclick=function(){var ok=JSON.stringify(orderState)===JSON.stringify(q.correct);showFeedback(ok,q.exp);draw()};box.appendChild(check)}
+  }draw()
+}
+function finish(){
+  game.style.display="none";result.style.display="block";bar.style.width="100%";
+  document.getElementById("finalScore").textContent=score;
+  document.getElementById("ring").style.setProperty("--pct",(score/120*100)+"%");
+  var titleText=score>=110?"Відмінна орієнтація":score>=90?"Упевнене знання":score>=70?"Хороша база":"Варто повторити алгоритми";
+  document.getElementById("resultTitle").textContent=titleText;
+  document.getElementById("resultText").textContent=participant+", результат: "+score+" із 120 балів. Головний принцип цього квесту: розпізнати насильство, не звинувачувати постраждалу людину, діяти безпечно та знати, куди звертатися по допомогу.";
+  window.scrollTo({top:0,behavior:"smooth"})
+}
+document.getElementById("startBtn").onclick=function(){
+  participant=document.getElementById("name").value.trim()||"Учасник";
+  who.textContent=participant;start.style.display="none";result.style.display="none";game.style.display="block";i=0;score=0;render();window.scrollTo({top:0,behavior:"smooth"})
+};
+next.onclick=function(){if(!answered)return;if(i>=Q.length-1){finish();return}i++;render();window.scrollTo({top:0,behavior:"smooth"})};
+document.getElementById("againBtn").onclick=function(){result.style.display="none";start.style.display="block";window.scrollTo({top:0,behavior:"smooth"})};
+})();
+</script>
+</body></html>
