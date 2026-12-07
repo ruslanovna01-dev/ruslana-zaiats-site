@@ -31,6 +31,13 @@
     var id=getId(a.href); if(!id) return;
     var title=(a.textContent||"Презентація").trim().replace(/\s+/g," ");
     var frame=makeFrame(id,title);
+    if(a.matches(".portfolio-card,.card")){
+      if(!(a.nextElementSibling && a.nextElementSibling.classList && a.nextElementSibling.classList.contains("site-presentation-embed"))){
+        a.parentNode.insertBefore(frame,a.nextSibling);
+      }
+      a.dataset.embedHandled="1";
+      return;
+    }
     var actions=a.closest(".presentation-actions,.product-actions,.event-links");
     if(actions){
       if(actions.previousElementSibling && actions.previousElementSibling.classList && actions.previousElementSibling.classList.contains("site-presentation-embed")) return;
