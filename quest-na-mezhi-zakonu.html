@@ -19,6 +19,7 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}.
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media print{.top,.primary,.secondary,.actions,.visual{display:none!important}body{background:white;color:#111}.card,.hudbox{box-shadow:none;border-color:#aaa;background:white;color:#111}.result{display:block!important}.contacts a,.contacts div{color:#111;background:white}}
 </style>
+<link rel="stylesheet" href="teacher-results-panel.css?v=20261207-1">
 </head>
 <body>
 <div class="top"><div class="wrap"><div class="brand">42 група • виховний захід</div><div class="pill">«16 днів проти насильства»</div></div></div>
@@ -38,11 +39,17 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}.
     </div>
     <div class="card start">
       <div class="visual"><div class="shield">!</div></div>
-      <label>Прізвище та ім’я
-        <input id="name" autocomplete="name" placeholder="Наприклад, Іваненко Марія">
+      <label>Прізвище
+        <input id="surname" autocomplete="family-name" placeholder="Наприклад, Іваненко">
+      </label>
+      <label>Ім’я
+        <input id="firstName" autocomplete="given-name" placeholder="Наприклад, Марія">
+      </label>
+      <label>Група
+        <input id="group" autocomplete="off" value="ФМБ-42К" placeholder="Наприклад, ФМБ-42К">
       </label>
       <button class="primary" id="startBtn">Розпочати розслідування →</button>
-      <div class="source-note">Результат зберігається лише на цьому пристрої до перезавантаження сторінки.</div>
+      <div class="source-note" id="saveStatus">Після завершення повний іменний результат буде надіслано до журналу викладача.</div>
     </div>
   </div>
   <div class="warning"><b>Важливо:</b> якщо ситуація з квесту нагадує реальну небезпеку для вас або іншої людини, пріоритет — безпечне місце та звернення по допомогу, а не самостійне «з’ясування стосунків».</div>
@@ -123,7 +130,10 @@ var i=0,score=0,answered=false,participant="",orderState=[];
 var start=document.getElementById("startScreen"),game=document.getElementById("gameScreen"),result=document.getElementById("resultScreen");
 var who=document.getElementById("who"),scoreEl=document.getElementById("score"),stepEl=document.getElementById("step"),bar=document.getElementById("bar");
 var sectionTag=document.getElementById("sectionTag"),title=document.getElementById("title"),caseNo=document.getElementById("caseNo"),prompt=document.getElementById("prompt"),area=document.getElementById("answerArea");
-var fb=document.getElementById("feedback"),fbTitle=document.getElementById("feedbackTitle"),fbText=document.getElementById("feedbackText"),legal=document.getElementById("legalNote"),next=document.getElementById("nextBtn");
+var fb=document.getElementById("feedback"),fbTitle=document.getElementById("feedbackTitle"),fbText=document.getElementById("feedbackText"),legal=document.getElementById("legalNote"),next=document.getElementById("nextBtn"),saveStatus=document.getElementById("saveStatus");
+var RESULTS_ENDPOINT="https://script.google.com/macros/s/AKfycbwcmIe_NwtyZMpT2MtzX2TYgPP-pVrGck33Jy_8H44DxwEZwf_h2ayfPikIZi2QtuHL/exec";
+var GAME_ID="na-mezhi-zakonu-42-2026-12";
+var GAME_TITLE="Квест «На межі закону»";
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function updateHud(){scoreEl.textContent=score+" / 120";stepEl.textContent=(i+1)+" / 12";bar.style.width=(i/12*100)+"%"}
@@ -173,21 +183,51 @@ function renderOrder(q){
     if(!answered){var check=document.createElement("button");check.className="primary";check.style.marginTop="8px";check.textContent="Перевірити порядок";check.onclick=function(){var ok=JSON.stringify(orderState)===JSON.stringify(q.correct);showFeedback(ok,q.exp);draw()};box.appendChild(check)}
   }draw()
 }
+async function submitTeacherResult(){
+  var parts=participant.split("||");
+  var payload={
+    timestamp:new Date().toISOString(),
+    surname:parts[0]||"",
+    firstName:parts[1]||"",
+    group:parts[2]||"",
+    gameId:GAME_ID,
+    gameTitle:GAME_TITLE,
+    raw12:score,
+    totalQuestions:Q.length,
+    percent:Math.round(score/120*100),
+    ects:"—",
+    timeSeconds:0,
+    mistakes:""
+  };
+  try{
+    await fetch(RESULTS_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+    saveStatus.textContent="Повний результат надіслано до журналу викладача.";
+  }catch(e){
+    saveStatus.textContent="Результат показано на екрані, але не вдалося надіслати його до журналу. Перевір з’єднання.";
+  }
+}
 function finish(){
   game.style.display="none";result.style.display="block";bar.style.width="100%";
   document.getElementById("finalScore").textContent=score;
   document.getElementById("ring").style.setProperty("--pct",(score/120*100)+"%");
   var titleText=score>=110?"Відмінна орієнтація":score>=90?"Упевнене знання":score>=70?"Хороша база":"Варто повторити алгоритми";
   document.getElementById("resultTitle").textContent=titleText;
-  document.getElementById("resultText").textContent=participant+", результат: "+score+" із 120 балів. Головний принцип цього квесту: розпізнати насильство, не звинувачувати постраждалу людину, діяти безпечно та знати, куди звертатися по допомогу.";
+  var parts=participant.split("||");
+  document.getElementById("resultText").textContent=(parts[0]+" "+parts[1]).trim()+", результат: "+score+" із 120 балів. Головний принцип цього квесту: розпізнати насильство, не звинувачувати постраждалу людину, діяти безпечно та знати, куди звертатися по допомогу.";
+  submitTeacherResult();
   window.scrollTo({top:0,behavior:"smooth"})
 }
 document.getElementById("startBtn").onclick=function(){
-  participant=document.getElementById("name").value.trim()||"Учасник";
-  who.textContent=participant;start.style.display="none";result.style.display="none";game.style.display="block";i=0;score=0;render();window.scrollTo({top:0,behavior:"smooth"})
+  var surname=document.getElementById("surname").value.trim();
+  var firstName=document.getElementById("firstName").value.trim();
+  var group=document.getElementById("group").value.trim();
+  if(!surname||!firstName||!group){saveStatus.textContent="Заповни прізвище, ім’я та групу перед початком.";return}
+  participant=surname+"||"+firstName+"||"+group;
+  who.textContent=surname+" "+firstName;start.style.display="none";result.style.display="none";game.style.display="block";i=0;score=0;render();window.scrollTo({top:0,behavior:"smooth"})
 };
 next.onclick=function(){if(!answered)return;if(i>=Q.length-1){finish();return}i++;render();window.scrollTo({top:0,behavior:"smooth"})};
 document.getElementById("againBtn").onclick=function(){result.style.display="none";start.style.display="block";window.scrollTo({top:0,behavior:"smooth"})};
 })();
 </script>
+<script src="teacher-results-panel.js?v=20261207-1"></script>
 </body></html>
