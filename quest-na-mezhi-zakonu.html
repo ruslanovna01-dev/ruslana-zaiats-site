@@ -14,15 +14,36 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}.
 .case{overflow:hidden}.casehead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}.casehead .tag{color:var(--copper);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.casehead h2{font:700 clamp(28px,4vw,42px)/1.08 Georgia,serif;margin:7px 0 0}.casehead .count{font:700 20px Georgia,serif;color:#cda5b3;border:1px solid #5d3a49;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;flex:none}
 .prompt{font-size:19px;font-weight:650;margin:4px 0 18px}.options{display:grid;gap:10px}.option{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#171015;color:var(--cream);border:1px solid #5a3948;border-radius:14px;padding:13px}.option:hover:not(:disabled){border-color:#b6748b;background:#24151d}.option.correct{border-color:#4d9e72;background:#163123}.option.wrong{border-color:#c75f70;background:#391820}.letter{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#3c2531;color:var(--copper);font-weight:900;flex:none}.option.correct .letter{background:#275d40;color:#dff9e9}.option.wrong .letter{background:#7c2b3a;color:#fff}.feedback{display:none;margin-top:16px;border-left:4px solid var(--copper);background:#1a1117;padding:15px 16px;border-radius:0 14px 14px 0}.feedback.good{border-color:var(--good)}.feedback.bad{border-color:var(--bad)}.feedback strong{display:block;font-size:18px;margin-bottom:5px}.feedback p{margin:0;color:#d8c6cc}.actions{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}.source-note{color:#a9959c;font-size:12px}
 .order{display:grid;gap:8px}.order-row{display:grid;grid-template-columns:42px 1fr 44px 44px;gap:8px;align-items:center;background:#171015;border:1px solid #5a3948;border-radius:13px;padding:8px}.order-row b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#3a2430;color:var(--copper)}.order-row button{height:36px;border-radius:9px;border:1px solid #5a3948;background:#271821;color:#fff}.order-row button:hover{border-color:var(--copper)}
+.sound-toggle{border:1px solid #6d4757;background:#1b1117;color:#f7e9ed;border-radius:999px;padding:7px 11px;font-weight:800;font-size:12px}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quest-visual{margin:0 0 18px;border:1px solid #5a3948;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4e2737,#1a1117 68%);min-height:190px;display:grid;place-items:center;position:relative}
+.quest-visual svg{width:min(100%,520px);height:auto;display:block}
+.snake-wrap{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:start}
+.snake-board{position:relative;display:grid;grid-template-columns:repeat(4,72px);grid-template-rows:repeat(4,72px);gap:8px;justify-content:center;padding:16px;border:1px dashed #7a5263;border-radius:18px;background:#171015;min-height:360px}
+.snake-slot{width:72px;height:72px;border:2px dashed #745061;border-radius:18px;display:grid;place-items:center;background:#21151c;position:relative}
+.snake-slot:after{content:attr(data-n);position:absolute;top:4px;right:7px;font-size:10px;color:#8e7480}
+.snake-tile{width:58px;height:58px;border-radius:16px;border:1px solid #d2a46e80;background:linear-gradient(145deg,#8e3c56,#512335);color:#fff5e8;display:grid;place-items:center;font:900 28px/1 Georgia,serif;box-shadow:0 8px 20px #0005;user-select:none;touch-action:none;transition:.18s transform,.18s box-shadow,.18s background;cursor:grab}
+.snake-tile.selected{transform:scale(1.08);box-shadow:0 0 0 3px #d2a46e55,0 12px 28px #0007}
+.snake-slot.correct .snake-tile{background:linear-gradient(145deg,#2e7651,#1e5038);box-shadow:0 0 0 2px #78c89b55}
+.snake-help{padding:16px;border-radius:16px;background:#21151c;border:1px solid #4d3340;color:#d9c8ce}
+.snake-help strong{display:block;color:var(--copper);font-size:18px;margin-bottom:8px}.snake-help p{margin:0;color:#cbb9bf;font-size:14px}
+.snake-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fx-layer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.fx-star{position:absolute;font-size:22px;animation:fxPop .9s ease-out forwards}
+@keyframes fxPop{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.35) rotate(180deg);opacity:0}}
+.case.flash-good{animation:goodPulse .55s ease}.case.flash-bad{animation:badShake .45s ease}
+@keyframes goodPulse{0%{box-shadow:0 24px 60px #0006}45%{box-shadow:0 0 0 4px #78c89b55,0 24px 60px #0006}100%{box-shadow:0 24px 60px #0006}}
+@keyframes badShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 .result{display:none;padding:24px 0 60px}.resultgrid{display:grid;grid-template-columns:1fr 240px;gap:24px;align-items:center}.result h2{font:700 clamp(38px,6vw,66px)/1 Georgia,serif;margin:10px 0}.result p{color:#d3c0c7}.ring{width:210px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--wine) var(--pct),#3a2630 0);position:relative;margin:auto}.ring:before{content:"";position:absolute;inset:18px;border-radius:50%;background:#1d1319}.ring div{position:relative;text-align:center}.ring b{display:block;font:700 54px Georgia,serif;color:var(--copper)}.ring small{color:var(--muted)}.contacts{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.contacts a,.contacts div{display:block;text-decoration:none;background:#1a1117;border:1px solid #4e3240;border-radius:15px;padding:13px;color:#f4e8ec}.contacts b{color:var(--copper);display:block;font-size:20px}.footer{border-top:1px solid #49303b;padding:22px 0 42px;color:#aa959d;font-size:12px}.footer a{color:#d8af7d}.warning{margin:18px 0 0;padding:12px 14px;border-radius:14px;background:#321a24;border:1px solid #6b3a4d;color:#ead7dd;font-size:13px}
-@media(max-width:800px){.hero-grid,.resultgrid{grid-template-columns:1fr}.visual{min-height:210px}.hud{grid-template-columns:1fr 1fr}.hud .hudbox:first-child{grid-column:1/-1}.contacts{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}.casehead .count{width:44px;height:44px}.order-row{grid-template-columns:34px 1fr 40px 40px}}
+@media(max-width:800px){.hero-grid,.resultgrid,.snake-wrap{grid-template-columns:1fr}.visual{min-height:210px}.hud{grid-template-columns:1fr 1fr}.hud .hudbox:first-child{grid-column:1/-1}.contacts{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}.casehead .count{width:44px;height:44px}.order-row{grid-template-columns:34px 1fr 40px 40px}.snake-board{grid-template-columns:repeat(4,62px);grid-template-rows:repeat(4,62px);gap:7px;min-height:320px}.snake-slot{width:62px;height:62px}.snake-tile{width:50px;height:50px;font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media print{.top,.primary,.secondary,.actions,.visual{display:none!important}body{background:white;color:#111}.card,.hudbox{box-shadow:none;border-color:#aaa;background:white;color:#111}.result{display:block!important}.contacts a,.contacts div{color:#111;background:white}}
 </style>
 <link rel="stylesheet" href="teacher-results-panel.css?v=20261207-1">
 </head>
 <body>
-<div class="top"><div class="wrap"><div class="brand">42 група • виховний захід</div><div class="pill">«16 днів проти насильства»</div></div></div>
+<div class="top"><div class="wrap"><div class="brand">42 група • виховний захід</div><div class="top-actions"><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 Звук увімкнено</button><div class="pill">«16 днів проти насильства»</div></div></div></div>
+<div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
 
 <main class="wrap">
 <section class="hero" id="startScreen">
@@ -121,7 +142,7 @@ var Q=[
 {sec:"ЕТАП 2 • ДІЯТИ БЕЗПЕЧНО",title:"1547",prompt:"Для чого діє урядова гаряча лінія 1547?",opts:["Для звернень щодо домашнього насильства, насильства за ознакою статі, насильства стосовно дітей та пов’язаних питань","Лише для побутових комунальних аварій","Лише для запису до лікаря"],ok:0,exp:"1547 — урядова лінія, де можна отримати консультацію та повідомити про насильство або його загрозу.",note:"1547 працює як спеціалізована урядова гаряча лінія."},
 {sec:"ЕТАП 2 • ДІЯТИ БЕЗПЕЧНО",title:"Терміновий захист",prompt:"Хто може винести терміновий заборонний припис стосовно кривдника за наявності безпосередньої загрози?",opts:["Уповноважений підрозділ Національної поліції","Будь-який сусід","Лише роботодавець постраждалої особи"],ok:0,exp:"Терміновий заборонний припис є спеціальним заходом реагування поліції, спрямованим на негайне припинення насильства та усунення небезпеки.",note:"Ст. 25 Закону № 2229-VIII."},
 {sec:"ЕТАП 2 • ДІЯТИ БЕЗПЕЧНО",title:"Докази без ризику",prompt:"Що правильно робити з повідомленнями, фото чи іншими доказами насильства?",opts:["Зберігати їх, якщо це безпечно; не наражати себе на небезпеку заради збору доказів","Обов’язково провокувати новий конфлікт, щоб записати його","Публікувати все в соцмережах із персональними даними"],ok:0,exp:"Докази можуть бути важливими, але їх збір не повинен збільшувати ризик. Публічне поширення персональних матеріалів також може зашкодити постраждалій особі.",note:"Безпека людини важливіша за повноту доказів."},
-{sec:"ЕТАП 3 • ЗАХИСТИТИ",title:"Сімейна справа?",prompt:"«Домашнє насильство — це приватна сімейна справа, тому сторонні не повинні втручатися». Це твердження:",opts:["Хибне. Домашнє насильство є порушенням прав людини, на яке передбачене реагування","Правильне в усіх випадках","Правильне, якщо люди живуть разом давно"],ok:0,exp:"Закон передбачає державні механізми запобігання, реагування, захисту постраждалих та відповідальності кривдника.",note:"Домашнє насильство не є «приватною нормою»."},
+{sec:"ЕТАП 3 • ЗАХИСТИТИ",title:"Пазл-змійка «БЕЗПЕКА»",type:"snake",prompt:"Склади ключове слово «БЕЗПЕКА» у вигляді змійки. Натискай по черзі на дві плитки, щоб поміняти їх місцями, або перетягуй букви мишкою.",word:"БЕЗПЕКА",exp:"Правильно: у небезпечній ситуації головний пріоритет — БЕЗПЕКА. Не ризикуй собою заради доказів чи конфронтації.",note:"Ключове правило квесту: спочатку безпека, потім звернення по допомогу."},
 {sec:"ЕТАП 3 • ЗАХИСТИТИ",title:"Алгоритм безпеки",type:"order",prompt:"Розстав кроки у логічному порядку для ситуації безпосередньої небезпеки.",items:["Звернутися до поліції / екстрених служб — 102 або 112","Перейти у безпечніше місце, якщо це можливо","Після усунення негайної загрози звернутися по медичну, психологічну чи правничу допомогу","Повідомити довірену людину або гарячу лінію"],correct:["Перейти у безпечніше місце, якщо це можливо","Звернутися до поліції / екстрених служб — 102 або 112","Повідомити довірену людину або гарячу лінію","Після усунення негайної загрози звернутися по медичну, психологічну чи правничу допомогу"],exp:"Спочатку — мінімізація негайного ризику та екстрене реагування. Далі — підтримка, фіксація наслідків і правова допомога.",note:"Алгоритм навчальний: конкретні дії залежать від реальної небезпеки."},
 {sec:"ЕТАП 3 • ЗАХИСТИТИ",title:"Підтримати правильно",type:"multi",prompt:"Друг або подруга розповідає про насильство. Обери всі безпечні дії.",opts:["Спокійно вислухати без звинувачень","Серйозно поставитися до повідомлення та запропонувати допомогу зі зверненням до фахівців","Без дозволу розповісти всій групі, щоб «усі знали»","Змусити людину негайно зустрітися з кривдником і все з’ясувати"],correct:[0,1],exp:"Безпечна підтримка — вислухати, не звинувачувати, не розголошувати історію без потреби та допомогти знайти професійну підтримку. Конфронтація може збільшити ризик.",note:"За небезпеки — 102/112; 1547; 116 123; 116 111."}
 ];
@@ -134,15 +155,24 @@ var fb=document.getElementById("feedback"),fbTitle=document.getElementById("feed
 var RESULTS_ENDPOINT="https://script.google.com/macros/s/AKfycbwcmIe_NwtyZMpT2MtzX2TYgPP-pVrGck33Jy_8H44DxwEZwf_h2ayfPikIZi2QtuHL/exec";
 var GAME_ID="na-mezhi-zakonu-42-2026-12";
 var GAME_TITLE="Квест «На межі закону»";
+var soundEnabled=true,audioCtx=null;
+function tone(freq,dur,vol,type){if(!soundEnabled)return;try{audioCtx=audioCtx||(window.AudioContext||window.webkitAudioContext?new (window.AudioContext||window.webkitAudioContext)():null);if(!audioCtx)return;if(audioCtx.state==="suspended")audioCtx.resume();var o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;o.type=type||"triangle";o.frequency.value=freq;g.gain.setValueAtTime(vol||.035,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur)}catch(e){}}
+function sfx(kind){if(kind==="good"){tone(523,.16,.04);setTimeout(function(){tone(659,.18,.035)},110);setTimeout(function(){tone(784,.22,.03)},220)}else{tone(220,.15,.035,"sawtooth");setTimeout(function(){tone(165,.18,.025,"sawtooth")},120)}}
+function burst(){var layer=document.getElementById("fxLayer");for(var n=0;n<14;n++){var s=document.createElement("span");s.className="fx-star";s.textContent=n%3===0?"✦":n%3===1?"◆":"•";s.style.left=(48+Math.random()*8)+"%";s.style.top=(38+Math.random()*12)+"%";s.style.setProperty("--dx",(Math.random()*260-130)+"px");s.style.setProperty("--dy",(Math.random()*220-130)+"px");s.style.color=n%2?"#d2a46e":"#78c89b";layer.appendChild(s);setTimeout(function(el){el.remove()},950,s)}}
+document.getElementById("soundToggle").onclick=function(){soundEnabled=!soundEnabled;this.textContent=soundEnabled?"🔊 Звук увімкнено":"🔈 Звук вимкнено";this.setAttribute("aria-pressed",soundEnabled?"true":"false");if(soundEnabled)tone(660,.08,.025)};
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function updateHud(){scoreEl.textContent=score+" / 120";stepEl.textContent=(i+1)+" / 12";bar.style.width=(i/12*100)+"%"}
-function showFeedback(ok,text){answered=true;fb.style.display="block";fb.className="feedback "+(ok?"good":"bad");fbTitle.textContent=ok?"Правильне рішення":"Розбір ситуації";fbText.textContent=text;next.style.display="inline-block";if(ok)score+=10;updateHud();next.focus({preventScroll:true})}
+function showFeedback(ok,text){answered=true;fb.style.display="block";fb.className="feedback "+(ok?"good":"bad");fbTitle.textContent=ok?"Правильне рішення":"Розбір ситуації";fbText.textContent=text;next.style.display="inline-block";if(ok){score+=10;sfx("good");burst()}else{sfx("bad")}var card=document.querySelector(".case");card.classList.remove("flash-good","flash-bad");void card.offsetWidth;card.classList.add(ok?"flash-good":"flash-bad");updateHud();next.focus({preventScroll:true})}
 function render(){
   answered=false;fb.style.display="none";next.style.display="none";area.innerHTML="";
   var q=Q[i];sectionTag.textContent=q.sec;title.textContent=q.title;caseNo.textContent=String(i+1).padStart(2,"0");prompt.textContent=q.prompt;legal.textContent=q.note||"";
   updateHud();
   if(q.type==="order"){renderOrder(q);return}
+  if(q.type==="snake"){renderSnake(q);return}
+  if(i===0){
+    var art=document.createElement("div");art.className="quest-visual";art.innerHTML='<svg viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Символічна ілюстрація: щит, телефон і шлях до допомоги"><defs><linearGradient id="g1" x1="0" x2="1"><stop stop-color="#d2a46e"/><stop offset="1" stop-color="#9a3f5b"/></linearGradient></defs><circle cx="105" cy="105" r="72" fill="#2b1821" stroke="#6b4050" stroke-width="3"/><path d="M105 44 151 60v39c0 35-22 58-46 72-24-14-46-37-46-72V60z" fill="url(#g1)"/><path d="m82 105 17 17 34-41" fill="none" stroke="#fff7e9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="218" y="48" width="84" height="116" rx="14" fill="#1a1117" stroke="#d2a46e" stroke-width="3"/><circle cx="260" cy="144" r="5" fill="#d2a46e"/><path d="M333 102h83" stroke="#d2a46e" stroke-width="5" stroke-linecap="round"/><path d="m400 85 22 17-22 17" fill="none" stroke="#d2a46e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="374" y="74" text-anchor="middle" font-size="16" font-weight="800" fill="#f8efe4">БЕЗПЕЧНИЙ ВИБІР</text></svg>';area.appendChild(art)
+  }
   var box=document.createElement("div");box.className="options";
   q.opts.forEach(function(x,idx){
     var b=document.createElement("button");b.className="option";b.innerHTML='<span class="letter">'+String.fromCharCode(65+idx)+'</span><span>'+esc(x)+'</span>';b.onclick=function(){choose(q,idx,box)};box.appendChild(b)
@@ -167,6 +197,33 @@ function choose(q,idx,box){
   }
   buttons.forEach(function(b,j){b.disabled=true;if(j===q.ok)b.classList.add("correct");else if(j===idx)b.classList.add("wrong")});
   showFeedback(idx===q.ok,q.exp)
+}
+function renderSnake(q){
+  var coords=[[0,0],[0,1],[1,1],[1,2],[2,2],[2,1],[3,1]];
+  var letters=q.word.split("");
+  var shuffled=letters.slice();
+  for(var z=shuffled.length-1;z>0;z--){var j=Math.floor(Math.random()*(z+1));var tmp=shuffled[z];shuffled[z]=shuffled[j];shuffled[j]=tmp}
+  if(shuffled.join("")===q.word){shuffled.reverse()}
+  var wrap=document.createElement("div");wrap.className="snake-wrap";
+  var board=document.createElement("div");board.className="snake-board";
+  var help=document.createElement("div");help.className="snake-help";
+  help.innerHTML="<strong>🧩 Як грати</strong><p>Маршрут іде змійкою: вправо → вниз → вправо → вниз → вліво → вниз. Натисни одну букву, потім іншу — вони поміняються місцями. На комп’ютері можна також перетягувати.</p>";
+  var slots=[],selected=null;
+  coords.forEach(function(pos,idx){
+    var slot=document.createElement("div");slot.className="snake-slot";slot.dataset.n=idx+1;slot.style.gridRow=(pos[0]+1);slot.style.gridColumn=(pos[1]+1);
+    var tile=document.createElement("div");tile.className="snake-tile";tile.textContent=shuffled[idx];tile.draggable=true;tile.dataset.idx=idx;
+    tile.onclick=function(){if(answered)return;if(selected===null){selected=idx;tile.classList.add("selected");tone(420,.06,.02)}else{var a=slots[selected].firstChild,b=slots[idx].firstChild;var ta=a.textContent;a.textContent=b.textContent;b.textContent=ta;slots[selected].firstChild.classList.remove("selected");selected=null;tone(520,.06,.02)}};
+    tile.ondragstart=function(e){e.dataTransfer.setData("text/plain",idx)};
+    slot.ondragover=function(e){e.preventDefault()};
+    slot.ondrop=function(e){e.preventDefault();if(answered)return;var from=Number(e.dataTransfer.getData("text/plain"));var a=slots[from].firstChild,b=slot.firstChild;var ta=a.textContent;a.textContent=b.textContent;b.textContent=ta;tone(520,.06,.02)};
+    slot.appendChild(tile);board.appendChild(slot);slots.push(slot)
+  });
+  var controls=document.createElement("div");controls.className="snake-controls";
+  var check=document.createElement("button");check.className="primary";check.textContent="Перевірити слово";
+  var mix=document.createElement("button");mix.className="secondary";mix.textContent="Перемішати ще раз";
+  check.onclick=function(){if(answered)return;var built=slots.map(function(s){return s.firstChild.textContent}).join("");var ok=built===q.word;slots.forEach(function(s,k){if(s.firstChild.textContent===letters[k])s.classList.add("correct")});showFeedback(ok,q.exp)};
+  mix.onclick=function(){if(answered)return;var arr=slots.map(function(s){return s.firstChild.textContent});for(var k=arr.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1));var t=arr[k];arr[k]=arr[r];arr[r]=t}slots.forEach(function(s,k){s.firstChild.textContent=arr[k];s.classList.remove("correct")});selected=null;tone(330,.08,.02)};
+  controls.append(check,mix);help.appendChild(controls);wrap.append(board,help);area.appendChild(wrap)
 }
 function renderOrder(q){
   orderState=q.items.slice();
