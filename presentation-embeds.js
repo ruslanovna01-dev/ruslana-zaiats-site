@@ -40,6 +40,8 @@
     }
     var actions=a.closest(".presentation-actions,.product-actions,.event-links");
     if(actions){
+      var host=actions.parentElement;
+      if(host && host.querySelector(".presentation-view iframe,.presentation-frame iframe,.site-presentation-embed iframe")){a.dataset.embedHandled="1";return}
       if(actions.previousElementSibling && actions.previousElementSibling.classList && actions.previousElementSibling.classList.contains("site-presentation-embed")) return;
       actions.parentNode.insertBefore(frame,actions);
       a.dataset.embedHandled="1";
