@@ -71,23 +71,25 @@ header p,.info p{margin:0;color:#5d6d75;line-height:1.55}
     const files=(tree.tree||[]).filter(x=>x.type==="blob"&&allowed(x.path)&&!/(^|\/)quest-integrity-42\.html$/i.test(x.path)).map(x=>x.path).sort((a,b)=>a.localeCompare(b,"uk"));
     const cards=await Promise.all(files.map(async path=>{
       let title=path.replace(/\.html$/i,"").replace(/[-_]/g," ");
-      let gameId="";
+      let gameId="", resultUrl="", resultLabel="";
       try{
         const txt=await fetch("https://raw.githubusercontent.com/"+owner+"/"+repo+"/main/"+path,{cache:"no-store"}).then(r=>r.text());
         const t=txt.match(/<title>([^<]+)<\/title>/i); if(t) title=t[1].replace(/\s*\|.*$/,"").trim();
         const g=txt.match(/(?:const|var)\s+GAME_ID\s*=\s*["']([^"']+)["']/)||txt.match(/,\s*GAME_ID\s*=\s*["']([^"']+)["']/); if(g) gameId=g[1];
         if(/(^|\/)quest-terytoriia-dobrochesnosti-42\.html$/i.test(path)) gameId="quest-terytoriia-dobrochesnosti-42";
         if(/(^|\/)education-route\.html$/i.test(path)) gameId="education-route";
+        if(/(^|\/)ok18-docflow-game\.html$/i.test(path)) gameId="ok18-docflow-game";
+        if(/(^|\/)ok18-game\.html$/i.test(path)||/(^|\/)ok18-establishment-game\.html$/i.test(path)){resultUrl="https://student-food-tech-space.dmff1k.chatgpt.site/signin-with-chatgpt?return_to=%2F%23teacher-dashboard";resultLabel="Результати ОК18 · вхід викладача";}
       }catch(e){}
-      return {path,title,gameId};
+      return {path,title,gameId,resultUrl,resultLabel};
     }));
     grid.replaceChildren();
     cards.forEach(item=>{
       const card=document.createElement("article");card.className="quest-card";
       const h=document.createElement("h3");h.textContent=item.title;
-      const p=document.createElement("p");p.textContent=item.gameId?"Код квесту: "+item.gameId:"Інтерактивний квест";
+      const p=document.createElement("p");p.textContent=item.resultUrl?"ОК18 · іменні результати зберігаються в навчальному просторі":item.gameId?"Код квесту: "+item.gameId:"Інтерактивний квест";
       const a1=document.createElement("a");a1.className="btn alt";a1.href=item.path;a1.target="_blank";a1.rel="noopener";a1.textContent="Відкрити квест";
-      const a2=document.createElement(item.gameId?"a":"span");a2.className="btn"+(item.gameId?"":" alt");if(item.gameId){a2.href=item.gameId==="fish-seafood-quest"?"https://docs.google.com/spreadsheets/d/1o7xB8l1XcGYGyANknLgDuCO3dGdeVXXn35qTgwWHVv8/edit":journal+"&gameId="+encodeURIComponent(item.gameId);a2.target="_blank";a2.rel="noopener";}a2.textContent=item.gameId==="fish-seafood-quest"?"Таблиця результатів":item.gameId?"Результати":"Результати не підключені";
+      const hasResults=Boolean(item.gameId||item.resultUrl);const a2=document.createElement(hasResults?"a":"span");a2.className="btn"+(hasResults?"":" alt");if(hasResults){a2.href=item.resultUrl||(item.gameId==="fish-seafood-quest"?"https://docs.google.com/spreadsheets/d/1o7xB8l1XcGYGyANknLgDuCO3dGdeVXXn35qTgwWHVv8/edit":journal+"&gameId="+encodeURIComponent(item.gameId));a2.target="_blank";a2.rel="noopener";}a2.textContent=item.resultLabel||(item.gameId==="fish-seafood-quest"?"Таблиця результатів":item.gameId?"Результати":"Результати не підключені");
       const acts=document.createElement("div");acts.className="quest-actions";acts.append(a1,a2);
       card.append(h,p,acts);grid.appendChild(card);
     });
