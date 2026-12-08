@@ -85,7 +85,7 @@ header p,.info p{margin:0;color:#5d6d75;line-height:1.55}
       const h=document.createElement("h3");h.textContent=item.title;
       const p=document.createElement("p");p.textContent=item.gameId?"Код квесту: "+item.gameId:"Інтерактивний квест";
       const a1=document.createElement("a");a1.className="btn alt";a1.href=item.path;a1.target="_blank";a1.rel="noopener";a1.textContent="Відкрити квест";
-      const a2=document.createElement("a");a2.className="btn";a2.href=journal+(item.gameId?"&gameId="+encodeURIComponent(item.gameId):"");a2.target="_blank";a2.rel="noopener";a2.textContent="Результати";
+      const a2=document.createElement("a");a2.className="btn";a2.href=item.gameId==="fish-seafood-quest"?"https://docs.google.com/spreadsheets/d/1o7xB8l1XcGYGyANknLgDuCO3dGdeVXXn35qTgwWHVv8/edit":journal+(item.gameId?"&gameId="+encodeURIComponent(item.gameId):"");a2.target="_blank";a2.rel="noopener";a2.textContent=item.gameId==="fish-seafood-quest"?"Таблиця результатів":"Результати";
       const acts=document.createElement("div");acts.className="quest-actions";acts.append(a1,a2);
       card.append(h,p,acts);grid.appendChild(card);
     });
