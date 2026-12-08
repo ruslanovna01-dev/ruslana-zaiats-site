@@ -68,7 +68,7 @@ header p,.info p{margin:0;color:#5d6d75;line-height:1.55}
   const allowed=p=>/\.html$/i.test(p)&&(/(^|\/)quest-/i.test(p)||/(^|\/)game-/i.test(p)||/-game\.html$/i.test(p)||/(^|\/)education-route\.html$/i.test(p));
   try{
     const tree=await fetch("https://api.github.com/repos/"+owner+"/"+repo+"/git/trees/main?recursive=1",{cache:"no-store"}).then(r=>r.json());
-    const files=(tree.tree||[]).filter(x=>x.type==="blob"&&allowed(x.path)&&!/(^|\\/)quest-integrity-42\\.html$/i.test(x.path)).map(x=>x.path).sort((a,b)=>a.localeCompare(b,"uk"));
+    const files=(tree.tree||[]).filter(x=>x.type==="blob"&&allowed(x.path)&&!/(^|\/)quest-integrity-42\.html$/i.test(x.path)).map(x=>x.path).sort((a,b)=>a.localeCompare(b,"uk"));
     const cards=await Promise.all(files.map(async path=>{
       let title=path.replace(/\.html$/i,"").replace(/[-_]/g," ");
       let gameId="";
