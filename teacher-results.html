@@ -75,7 +75,9 @@ header p,.info p{margin:0;color:#5d6d75;line-height:1.55}
       try{
         const txt=await fetch("https://raw.githubusercontent.com/"+owner+"/"+repo+"/main/"+path,{cache:"no-store"}).then(r=>r.text());
         const t=txt.match(/<title>([^<]+)<\/title>/i); if(t) title=t[1].replace(/\s*\|.*$/,"").trim();
-        const g=txt.match(/(?:const|var)\s+GAME_ID\s*=\s*["']([^"']+)["']/); if(g) gameId=g[1];
+        const g=txt.match(/(?:const|var)\s+GAME_ID\s*=\s*["']([^"']+)["']/)||txt.match(/,\s*GAME_ID\s*=\s*["']([^"']+)["']/); if(g) gameId=g[1];
+        if(/(^|\/)quest-terytoriia-dobrochesnosti-42\.html$/i.test(path)) gameId="quest-terytoriia-dobrochesnosti-42";
+        if(/(^|\/)education-route\.html$/i.test(path)) gameId="education-route";
       }catch(e){}
       return {path,title,gameId};
     }));
