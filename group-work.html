@@ -96,6 +96,20 @@
     .group-events .event-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
     .group-events .event-result{margin-top:18px;padding:16px 18px;border-radius:14px;background:#f4f8fa;color:var(--deep);line-height:1.65}
 
+
+    .event-carousel-card+.event-carousel-card{margin-top:26px}
+    .event-deck{max-width:980px;margin:24px auto 0}
+    .event-deck-frame{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#0d2234;box-shadow:var(--shadow)}
+    .event-deck-frame img{display:block;width:100%;height:auto;aspect-ratio:600/338;object-fit:contain;background:#0d2234}
+    .event-deck-frame figcaption{padding:12px 16px;background:#fff;color:var(--deep);font-weight:800}
+    .event-deck-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+    .event-deck-controls button{width:44px;height:44px;border:1px solid #c9dbe7;border-radius:50%;background:#fff;color:var(--deep);font-size:26px;line-height:1;cursor:pointer}
+    .event-deck-controls button:focus-visible,.event-deck-dot:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+    .event-deck-dots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+    .event-deck-dot{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:#c9dbe7;cursor:pointer}
+    .event-deck-dot[aria-current=true]{background:var(--blue);transform:scale(1.25)}
+    .event-deck-status{text-align:center;color:var(--muted);font-size:14px;margin:8px 0 0}
+    @media(max-width:680px){.event-deck-controls{gap:8px}.event-deck-dot{width:8px;height:8px}}
   </style>
 </head>
 <body>
@@ -128,19 +142,20 @@
 
   <section class="section" id="law-week-december-2026">
     <div class="container">
-      <div class="section-heading"><div><span class="eyebrow">Правопросвітницька робота • Заплановано</span><h2>Всеукраїнський тиждень правових знань — грудень 2026</h2></div><div class="section-symbol">⚖️</div></div>
+      <div class="section-heading"><div><span class="eyebrow">Правопросвітницька робота • Проведено</span><h2>Всеукраїнський тиждень правових знань — грудень 2026</h2></div><div class="section-symbol">⚖️</div></div>
       <article class="activity-card">
         <div class="activity-top">
-          <div><span class="meta">ФМБ-42К • Онлайн-виховна година • Заплановано</span><h2>«Адміністративна відповідальність неповнолітніх»</h2></div>
+          <div><span class="meta">ФМБ-42К • Онлайн-виховна година • Проведено</span><h2>«Адміністративна відповідальність неповнолітніх»</h2></div>
           <span class="activity-date">08.12.2026</span>
         </div>
-        <p class="event-intro">8 грудня 2026 року у межах Всеукраїнського тижня правових знань для здобувачів освіти групи ФМБ-42К заплановано правопросвітницьку онлайн-зустріч. Мета — підвищення правової грамотності, профілактика правопорушень та формування навичок відповідальної поведінки й захисту власних прав.</p>
+        <p class="event-intro">8 грудня 2026 року у межах Всеукраїнського тижня правових знань для здобувачів освіти групи ФМБ-42К відбулася правопросвітницька онлайн-зустріч. Її метою було підвищення правової грамотності, профілактика правопорушень і формування навичок відповідальної поведінки та захисту власних прав.</p>
         <div class="event-topics">
           <div class="event-topic"><h3>Правові основи</h3><p>Студентські доповіді про вікові межі адміністративної відповідальності, заходи впливу та особливості відповідальності неповнолітніх.</p></div>
           <div class="event-topic"><h3>Практичні ситуації</h3><p>Обговорення випадків булінгу, порушення громадського порядку, неправдивого виклику служб та способів правового захисту.</p></div>
           <div class="event-topic"><h3>Візуальні матеріали</h3><p>Тематична презентація та два яскраві ілюстровані плакати «Право в дії» й «Знай свої права».</p></div>
           <div class="event-topic"><h3>Інтерактивний квест «На межі закону»</h3><p>Правові кейси, завдання на вибір і послідовність дій, миттєвий відгук та підсумок після проходження.</p></div>
         </div>
+        <p class="event-result"><strong>Квест «На межі закону».</strong> Інтерактивне продовження заходу: студенти розбирають 12 ситуацій, обирають безпечні рішення, вчаться розпізнавати насильство, підтримувати постраждалу людину без звинувачень і знати, куди звертатися по допомогу. Після кожної відповіді квест дає пояснення, а наприкінці підсумовує результат.</p>
         <h3 class="event-subheading">Презентація до виховного заходу</h3>
         <div class="presentation-view">
           <iframe src="https://drive.google.com/file/d/1m2i4RezEWZkD_SoMgwMZHzsDEQJ7f432/preview" title="Презентація «Адміністративна відповідальність неповнолітніх»" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
@@ -179,10 +194,57 @@
           </figure>
         </div>
         <div class="event-result"><strong>Очікувані результати:</strong> студенти зможуть пояснити вікові особливості адміністративної відповідальності, проаналізувати правові ситуації й назвати безпечні способи захисту прав.</div>
-        <div class="evidence" style="margin-top:20px"><strong>Фотозвіт та підсумки</strong><p>Буде доповнено після фактичного проведення заходу.</p></div>
+        <div class="event-result"><strong>Підсумок:</strong> захід проведено онлайн 08.12.2026. Студенти опрацювали правові ситуації, вікові межі відповідальності та алгоритми безпечного захисту прав.</div>
       </article>
     </div>
   </section>
+
+<section class="section section-gradient" id="december-educational-events">
+  <div class="container">
+    <div class="section-heading"><div><span class="eyebrow">Виховна робота • Грудень 2026</span><h2>Безпека, пам’ять і відповідальний вибір</h2></div><div class="section-symbol">🧭</div></div>
+    <p class="lead">Тематичні виховні години поєднують розмову зі студентами з візуальними матеріалами та практичними ситуаціями. Каруселі нижче дають змогу переглянути презентації без завантаження окремих файлів.</p>
+      <article class="activity-card event-carousel-card">
+    <div class="activity-top">
+      <div><span class="meta">ФМБ-42К • Виховна година • Заплановано</span><h2>«Безпечні зимові канікули»</h2></div>
+      <span class="activity-date">11.12.2026</span>
+    </div>
+    <p class="event-intro">Перед зимовою перервою заплановано заняття про безпечну поведінку вдома й надворі: пожежну безпеку, гірлянди та електроприлади, підозрілі знахідки, зимову дорогу, водойми й тонку кригу, ожеледицю та номери служб допомоги.</p>
+    <div class="event-deck" data-event-deck data-prefix="assets/portfolio/events/winter-" data-total="10" data-captions='["Обкладинка: безпечні зимові канікули","Пожежна безпека вдома","Ялинка та святкові прикраси","Підозрілий предмет — не чіпай","Електроприлади без ризику","Дорога взимку","Водойми та тонка крига","Ожеледиця й негода","Перевір себе","Номери служб допомоги"]' aria-label="Карусель слайдів: «Безпечні зимові канікули»">
+      <figure class="event-deck-frame">
+        <img data-deck-image src="assets/portfolio/events/winter-01.webp" alt="Обкладинка: безпечні зимові канікули" width="600" height="338" loading="lazy">
+        <figcaption data-deck-caption>Обкладинка: безпечні зимові канікули • 1 із 10</figcaption>
+      </figure>
+      <div class="event-deck-controls">
+        <button type="button" data-deck-prev aria-label="Попередній слайд">‹</button>
+        <div class="event-deck-dots" data-deck-dots aria-label="Обрати слайд"></div>
+        <button type="button" data-deck-next aria-label="Наступний слайд">›</button>
+      </div>
+      <p class="event-deck-status" data-deck-status aria-live="polite">Слайд 1 із 10</p>
+    </div>
+    <p class="event-note">Перегортайте карусель, щоб переглянути всі 10 слайдів навчальної презентації.</p>
+  </article>
+      <article class="activity-card event-carousel-card">
+    <div class="activity-top">
+      <div><span class="meta">ФМБ-42К • Виховна година • Заплановано</span><h2>«Чорнобиль не має минулого часу»</h2></div>
+      <span class="activity-date">14.12.2026</span>
+    </div>
+    <p class="event-intro">Запланована виховна година присвячена аварії на Чорнобильській АЕС, евакуації Прип’яті, роботі ліквідаторів і тривалим наслідкам для людей та довкілля. Розмова допоможе вшанувати пам’ять, осмислити ціну людської мужності й пов’язати історичний досвід із культурою безпеки та відповідальністю сьогодні.</p>
+    <div class="event-deck" data-event-deck data-prefix="assets/portfolio/events/chernobyl-" data-total="12" data-captions='["Обкладинка: «Чорнобиль не має минулого часу»","Ранок, що змінив історію","Що сталося на ЧАЕС","Місто, яке спорожніло","Ліквідатори: люди перед небезпекою","Ціна подвигу","Чорнобиль і довкілля","Архів говорить","Пам’ятаємо їхній подвиг","Від трагедії до пам’яті","Що означає пам’ятати сьогодні","Хвилина мовчання"]' aria-label="Карусель слайдів: «Чорнобиль не має минулого часу»">
+      <figure class="event-deck-frame">
+        <img data-deck-image src="assets/portfolio/events/chernobyl-01.webp" alt="Обкладинка: «Чорнобиль не має минулого часу»" width="600" height="338" loading="lazy">
+        <figcaption data-deck-caption>Обкладинка: «Чорнобиль не має минулого часу» • 1 із 12</figcaption>
+      </figure>
+      <div class="event-deck-controls">
+        <button type="button" data-deck-prev aria-label="Попередній слайд">‹</button>
+        <div class="event-deck-dots" data-deck-dots aria-label="Обрати слайд"></div>
+        <button type="button" data-deck-next aria-label="Наступний слайд">›</button>
+      </div>
+      <p class="event-deck-status" data-deck-status aria-live="polite">Слайд 1 із 12</p>
+    </div>
+    <p class="event-note">Перегортайте карусель, щоб переглянути всі 12 слайдів навчальної презентації.</p>
+  </article>
+  </div>
+</section>
 
   <section class="section">
     <div class="container">
@@ -641,6 +703,36 @@
 </main>
 
 <footer class="site-footer"><div class="container footer-inner"><span>© 2026 Руслана ЗАЯЦЬ</span><span>Робота з групою ФМБ-42К</span></div></footer>
+
+<script>
+document.querySelectorAll('[data-event-deck]').forEach(deck=>{
+  const total=Number(deck.dataset.total);
+  const captions=JSON.parse(deck.dataset.captions);
+  const img=deck.querySelector('[data-deck-image]');
+  const caption=deck.querySelector('[data-deck-caption]');
+  const status=deck.querySelector('[data-deck-status]');
+  const dots=deck.querySelector('[data-deck-dots]');
+  let current=0;
+  const show=index=>{
+    current=(index+total)%total;
+    const page=String(current+1).padStart(2,'0');
+    img.src=deck.dataset.prefix+page+'.webp';
+    img.alt=captions[current];
+    caption.textContent=captions[current]+' • '+(current+1)+' із '+total;
+    status.textContent='Слайд '+(current+1)+' із '+total;
+    dots.querySelectorAll('button').forEach((dot,i)=>dot.setAttribute('aria-current',String(i===current)));
+  };
+  for(let i=0;i<total;i++){
+    const dot=document.createElement('button');
+    dot.type='button';dot.className='event-deck-dot';dot.setAttribute('aria-label','Перейти до слайда '+(i+1));
+    dot.addEventListener('click',()=>show(i));dots.append(dot);
+  }
+  deck.querySelector('[data-deck-prev]').addEventListener('click',()=>show(current-1));
+  deck.querySelector('[data-deck-next]').addEventListener('click',()=>show(current+1));
+  show(0);
+});
+</script>
+
 <script src="presentation-embeds.js?v=20261207-1"></script>
 </body>
 </html>
